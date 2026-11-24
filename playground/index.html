@@ -1,0 +1,601 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Open-Sport-Fuel v0.4 Playground — 3-Compartment BMS · GPX 路书 · 多日周期</title>
+  <style>
+    :root {
+      --bg: #0b1020; --panel: #131b31; --panel-2: #192340; --border: #263459;
+      --text: #e6edf7; --muted: #93a4c4; --accent: #38bdf8; --good: #34d399;
+      --warn: #fbbf24; --danger: #f87171; --purple: #a78bfa;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); }
+    header { padding: 16px 24px; border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; background: #0e152b; }
+    header h1 { margin: 0; font-size: 18px; letter-spacing: 0.3px; }
+    .badge { font-size: 12px; padding: 3px 9px; border-radius: 999px; background: rgba(56,189,248,.16); color: var(--accent); border: 1px solid rgba(56,189,248,.35); }
+    .tabs { display: flex; gap: 8px; }
+    .tab-btn { background: var(--panel); color: var(--muted); border: 1px solid var(--border); padding: 8px 14px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 13px; }
+    .tab-btn.active { background: var(--accent); color: #071224; border-color: var(--accent); }
+    main { max-width: 1360px; margin: 0 auto; padding: 20px; }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+    .grid { display: grid; grid-template-columns: 340px 1fr; gap: 18px; align-items: start; }
+    @media (max-width: 960px) { .grid { grid-template-columns: 1fr; } }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+    .card h2 { margin: 0 0 12px; font-size: 15px; color: var(--accent); }
+    label { display: block; font-size: 12px; color: var(--muted); margin-top: 10px; }
+    input, select, textarea { width: 100%; margin-top: 4px; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--panel-2); color: var(--text); font-size: 13px; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .btn { margin-top: 14px; width: 100%; padding: 10px 14px; border: 0; border-radius: 8px; background: var(--accent); color: #071224; font-weight: 700; cursor: pointer; font-size: 14px; }
+    .btn.secondary { background: var(--panel-2); color: var(--text); border: 1px solid var(--border); }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .kpi { background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
+    .kpi .k { font-size: 11px; color: var(--muted); }
+    .kpi .v { font-size: 20px; font-weight: 700; margin-top: 4px; }
+    .kpi .s { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .alert { padding: 8px 10px; border-radius: 8px; margin-bottom: 8px; font-size: 12px; border-left: 3px solid var(--accent); background: rgba(56,189,248,.1); }
+    .alert.caution { border-color: var(--warn); background: rgba(251,191,36,.12); }
+    .alert.critical { border-color: var(--danger); background: rgba(248,113,113,.14); }
+    pre { white-space: pre-wrap; font-size: 12px; line-height: 1.55; background: #0c1226; padding: 12px; border-radius: 8px; border: 1px solid var(--border); margin: 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { color: var(--muted); font-weight: 600; }
+    svg.chart { width: 100%; height: 220px; background: #0c1226; border-radius: 10px; border: 1px solid var(--border); display: block; }
+    .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--muted); margin-top: 8px; }
+    .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div style="display:flex;align-items:center;gap:12px;">
+      <h1>Open-Sport-Fuel Interactive Playground</h1>
+      <span class="badge">v0.4.0 · 12 项循证核心运动 · 3室对流BMS</span>
+    </div>
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="bms">1. 单次补给 & 3室 BMS 仿真</button>
+      <button class="tab-btn" data-tab="gpx">2. GPX 赛道补给站路书</button>
+      <button class="tab-btn" data-tab="multiday">3. 48h–7天 多日滚动周期</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="alert critical" style="margin-bottom:16px;">
+      <b>重要免责声明（非医疗器械 / 仅供健康人群参考）</b>：本工具输出仅面向无基础慢病的健康运动人群作为运动营养估算参考，不构成医疗诊断或临床营养处方。若您患有糖尿病、慢性肾病、高血压/心血管疾病、进食障碍史或处于孕期，请勿参考本工具方案，并严格遵循医生或注册临床营养师指导。
+    </div>
+    <!-- TAB 1: Single Session & 3-Comp BMS -->
+    <section id="tab-bms" class="tab-pane active">
+      <div class="grid">
+        <div class="card">
+          <h2>运动与生理参数</h2>
+          <label>快速预设
+            <select id="presetSelect">
+              <option value="marathon">全马 3h30m (22°C)</option>
+              <option value="trail50k" selected>50K 山地越野 (+2800m, 2600m海拔)</option>
+              <option value="cyclingCentury">110km 爬坡骑行 (195W)</option>
+              <option value="gymHypertrophy">力量增肌 65m (禁能量胶护栏)</option>
+              <option value="badminton60m">羽毛球 75m (换边窗口)</option>
+              <option value="multiDayHike">高海拔徒步 6h</option>
+            </select>
+          </label>
+          <div class="row-2">
+            <label>运动项目
+              <select id="sportSelect"></select>
+            </label>
+            <label>体重 (kg)
+              <input id="weightKg" type="number" value="65" min="30" max="150" />
+            </label>
+          </div>
+          <div class="row-2">
+            <label>时长 (分钟)
+              <input id="durationMinutes" type="number" value="420" min="15" max="1800" />
+            </label>
+            <label>距离 (km)
+              <input id="distanceKm" type="number" value="50" step="0.5" />
+            </label>
+          </div>
+          <div class="row-2">
+            <label>爬升 (m)
+              <input id="elevationGainM" type="number" value="2800" step="50" />
+            </label>
+            <label>环境气温 (°C)
+              <input id="tempC" type="number" value="27" min="-20" max="45" />
+            </label>
+          </div>
+          <div class="row-2">
+            <label>相对湿度 (%)
+              <input id="humidityPct" type="number" value="75" min="10" max="100" />
+            </label>
+            <label>年龄 (岁)
+              <input id="ageYears" type="number" value="32" min="12" max="90" />
+            </label>
+          </div>
+          <div class="row-2">
+            <label>肠胃耐受
+              <select id="giTraining">
+                <option value="Low">Low (新手 60g/h)</option>
+                <option value="Moderate">Moderate (75g/h)</option>
+                <option value="Well" selected>Well (训练有素 90-105g/h)</option>
+              </select>
+            </label>
+            <label>心率区间
+              <select id="hrZone">
+                <option value="50-60">50-60%</option>
+                <option value="60-70">60-70%</option>
+                <option value="70-80" selected>70-80%</option>
+                <option value="80-90">80-90%</option>
+                <option value="90-100">90-100%</option>
+              </select>
+            </label>
+          </div>
+          <div class="row-2">
+            <label>碳水依从度 (<span id="carbAdhVal">100%</span>)
+              <input id="intakeAdherence" type="range" min="0" max="1.4" step="0.1" value="1.0" />
+            </label>
+            <label>补水依从度 (<span id="fluidAdhVal">100%</span>)
+              <input id="fluidAdherence" type="range" min="0" max="1.6" step="0.1" value="1.0" />
+            </label>
+          </div>
+          <button id="runBmsBtn" class="btn">计算临床方案 + 3室 BMS 仿真</button>
+        </div>
+
+        <div>
+          <div id="kpiRow" class="kpi-grid"></div>
+          <div class="card">
+            <h2>3室对流 BMS：肝/肌糖原 SOC 曲线（%）</h2>
+            <svg id="glycChart" class="chart" viewBox="0 0 760 220"></svg>
+            <div class="legend">
+              <span><i class="dot" style="background:#38bdf8"></i>总糖原 SOC%</span>
+              <span><i class="dot" style="background:#34d399"></i>肝糖原 SOC%</span>
+              <span><i class="dot" style="background:#a78bfa"></i>肌糖原 SOC%</span>
+              <span><i class="dot" style="background:#f87171"></i>20% 撞墙警戒线</span>
+            </div>
+          </div>
+          <div class="card">
+            <h2>胃渗透压对比（mOsm/kg）：规范配水 vs 干吞能量胶（15% 水量）</h2>
+            <svg id="osmChart" class="chart" viewBox="0 0 760 220"></svg>
+            <div class="legend">
+              <span><i class="dot" style="background:#34d399"></i>规范配水胃渗透压 (mOsm/kg)</span>
+              <span><i class="dot" style="background:#f87171"></i>干吞能量胶胃渗透压 (高渗胃滞留!)</span>
+              <span><i class="dot" style="background:#fbbf24"></i>300 mOsm/kg 血浆等渗基准线</span>
+            </div>
+          </div>
+          <div class="row-2">
+            <div class="card">
+              <h2>临床预警与安全守门员</h2>
+              <div id="warningsBox"></div>
+            </div>
+            <div class="card">
+              <h2>F1 Plan A / B (+6°C/+20%) / C (肠胃急救)</h2>
+              <div id="planAbcBox"></div>
+            </div>
+          </div>
+          <div class="card">
+            <h2>人话版可执行补给清单</h2>
+            <pre id="practicalBox"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: GPX Course Aid Station Planner -->
+    <section id="tab-gpx" class="tab-pane">
+      <div class="grid">
+        <div class="card">
+          <h2>GPX 轨迹与补给站配置</h2>
+          <label>起跑当地时间 (0-23点)
+            <input id="gpxStartHour" type="number" value="6" min="0" max="23" />
+          </label>
+          <div class="row-2">
+            <label>全天最低温 (°C)
+              <input id="gpxTempLow" type="number" value="6" />
+            </label>
+            <label>全天最高温 (°C)
+              <input id="gpxTempHigh" type="number" value="31" />
+            </label>
+          </div>
+          <div class="row-2">
+            <label>预计完赛 (分钟)
+              <input id="gpxDuration" type="number" value="480" />
+            </label>
+            <label>补给站公里数 (逗号分隔)
+              <input id="gpxCheckpoints" type="text" value="12, 25, 38" />
+            </label>
+          </div>
+          <div class="row-2">
+            <label>每支能量胶碳水 (g，选填)
+              <input id="gpxGelCarbsG" type="number" min="5" max="100" placeholder="留空仅算克数，如 25 / 40" />
+            </label>
+            <label>水壶容量 (ml，选填)
+              <input id="gpxFlaskMl" type="number" min="100" max="2000" placeholder="留空仅算毫升，如 500" />
+            </label>
+          </div>
+          <label>每粒盐丸钠含量 (mg，选填)
+            <input id="gpxSaltMg" type="number" min="50" max="1000" placeholder="留空仅算毫克，如 250 / 300" />
+          </label>
+          <label>粘贴 GPX XML（已内置 50K 山地越野示例轨迹）
+            <textarea id="gpxXmlInput" rows="7"></textarea>
+          </label>
+          <button id="runGpxBtn" class="btn">生成逐站补给装填卡</button>
+        </div>
+        <div>
+          <div class="card">
+            <h2>赛道海拔剖面与昼夜温度分段</h2>
+            <div id="gpxSummary" style="font-size:13px;color:var(--muted);margin-bottom:10px;"></div>
+            <table>
+              <thead>
+                <tr>
+                  <th>赛段</th><th>距离/爬降</th><th>时钟 & 耗时</th><th>分段气温</th>
+                  <th>碳水 / 水 / 钠</th><th>建议携带装填</th><th>赛段提醒</th>
+                </tr>
+              </thead>
+              <tbody id="gpxTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: Multi-Day Rolling Schedule -->
+    <section id="tab-multiday" class="tab-pane">
+      <div class="grid">
+        <div class="card">
+          <h2>多日连续训练 / 分段赛场景</h2>
+          <label>场景模板
+            <select id="multiPreset">
+              <option value="weekend_b2b">周末背靠背（Day1 32K + Day2 18K，Day1 补碳不足）</option>
+              <option value="stage_3day">3天高海拔重装穿越 + 低热量 REDs 红线检测</option>
+              <option value="twice_a_day">单日两练（早场 90m 足球 + 4h后 下午场 90m）</option>
+            </select>
+          </label>
+          <button id="runMultiBtn" class="btn">计算多日滚动糖原 / EIMD / REDs EA</button>
+        </div>
+        <div>
+          <div class="card">
+            <h2>跨节滚动状态追踪（糖原% · EIMD · 液体滚存）</h2>
+            <div id="multiAlerts"></div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Day / 课次</th><th>开练前糖原</th><th>开练前EIMD</th><th>自动保护注入</th>
+                  <th>本场耗能</th><th>完赛余量</th>
+                </tr>
+              </thead>
+              <tbody id="multiSessionBody"></tbody>
+            </table>
+          </div>
+          <div class="card">
+            <h2>每日能量可用性（IOC REDs EA）与宏量基线</h2>
+            <table>
+              <thead>
+                <tr>
+                  <th>Day</th><th>运动耗能</th><th>建议最低摄入 (EA≥45)</th><th>实报摄入 / 实测EA</th>
+                  <th>日推荐碳水 / 蛋白</th><th>REDs 状态</th>
+                </tr>
+              </thead>
+              <tbody id="multiDailyBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const SAMPLE_GPX = `<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1"><trk><name>Mountain 50K Sample</name><trkseg>
+<trkpt lat="30.000" lon="120.000"><ele>200</ele></trkpt>
+<trkpt lat="30.055" lon="120.000"><ele>620</ele></trkpt>
+<trkpt lat="30.110" lon="120.000"><ele>1180</ele></trkpt>
+<trkpt lat="30.165" lon="120.000"><ele>760</ele></trkpt>
+<trkpt lat="30.225" lon="120.000"><ele>1520</ele></trkpt>
+<trkpt lat="30.285" lon="120.000"><ele>980</ele></trkpt>
+<trkpt lat="30.345" lon="120.000"><ele>1640</ele></trkpt>
+<trkpt lat="30.400" lon="120.000"><ele>890</ele></trkpt>
+<trkpt lat="30.450" lon="120.000"><ele>220</ele></trkpt>
+</trkseg></trk></gpx>`;
+    document.getElementById('gpxXmlInput').value = SAMPLE_GPX;
+
+    let presetsCache = {};
+    let activePresetMeta = {
+      sweatRateProfile: 'High',
+      sweatSodiumProfile: 'heavy',
+      goal: 'performance',
+      sessionIntent: 'a_race',
+      altitudeM: 2600,
+    };
+
+    function escapeHtml(val) {
+      return String(val ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    document.getElementById('intakeAdherence').addEventListener('input', e => {
+      document.getElementById('carbAdhVal').textContent = Math.round(e.target.value * 100) + '%';
+    });
+    document.getElementById('fluidAdherence').addEventListener('input', e => {
+      document.getElementById('fluidAdhVal').textContent = Math.round(e.target.value * 100) + '%';
+    });
+
+    function drawLineChart(svgId, series, yMax, refLineY, refColor) {
+      const svg = document.getElementById(svgId);
+      const W = 760, H = 220, padL = 44, padR = 16, padT = 16, padB = 26;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
+      const maxX = Math.max(1, ...series.flatMap(s => s.pts.map(p => p.x)));
+      const mapX = x => padL + (x / maxX) * plotW;
+      const mapY = y => padT + plotH - (Math.min(yMax, Math.max(0, y)) / yMax) * plotH;
+
+      let html = '';
+      for (let g = 0; g <= 4; g++) {
+        const yVal = Math.round((yMax / 4) * g);
+        const y = mapY(yVal);
+        html += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#223055" stroke-dasharray="3 3"/>`;
+        html += `<text x="${padL - 6}" y="${y + 4}" fill="#93a4c4" font-size="10" text-anchor="end">${yVal}</text>`;
+      }
+      if (refLineY !== undefined) {
+        const ry = mapY(refLineY);
+        html += `<line x1="${padL}" y1="${ry}" x2="${W - padR}" y2="${ry}" stroke="${refColor}" stroke-width="1.5" stroke-dasharray="6 4"/>`;
+      }
+      for (const s of series) {
+        const d = s.pts.map((p, idx) => `${idx === 0 ? 'M' : 'L'}${mapX(p.x).toFixed(1)},${mapY(p.y).toFixed(1)}`).join(' ');
+        html += `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="2.4"/>`;
+      }
+      html += `<text x="${padL}" y="${H - 6}" fill="#93a4c4" font-size="10">0m</text>`;
+      html += `<text x="${W - padR}" y="${H - 6}" fill="#93a4c4" font-size="10" text-anchor="end">${Math.round(maxX)}m</text>`;
+      svg.innerHTML = html;
+    }
+
+    async function runBms() {
+      const payload = {
+        input: {
+          athlete: {
+            weightKg: Number(document.getElementById('weightKg').value),
+            ageYears: Number(document.getElementById('ageYears').value),
+            giTraining: document.getElementById('giTraining').value,
+            sweatRateProfile: activePresetMeta.sweatRateProfile || 'Normal',
+            sweatSodiumProfile: activePresetMeta.sweatSodiumProfile || 'normal',
+            goal: activePresetMeta.goal || 'performance',
+          },
+          activity: {
+            sport: document.getElementById('sportSelect').value,
+            sessionIntent: activePresetMeta.sessionIntent || 'training',
+            durationMinutes: Number(document.getElementById('durationMinutes').value),
+            distanceKm: Number(document.getElementById('distanceKm').value) || undefined,
+            elevationGainM: Number(document.getElementById('elevationGainM').value) || 0,
+            ...(activePresetMeta.altitudeM !== undefined ? { altitudeM: activePresetMeta.altitudeM } : {}),
+            ...(activePresetMeta.powerWatts !== undefined ? { powerWatts: activePresetMeta.powerWatts } : {}),
+            ...(activePresetMeta.isIndoor !== undefined ? { isIndoor: activePresetMeta.isIndoor } : {}),
+            ...(activePresetMeta.drafting !== undefined ? { drafting: activePresetMeta.drafting } : {}),
+            ...(activePresetMeta.wind !== undefined ? { wind: activePresetMeta.wind } : {}),
+            tempC: Number(document.getElementById('tempC').value),
+            humidityPct: Number(document.getElementById('humidityPct').value),
+            hrZone: document.getElementById('hrZone').value,
+          },
+          lang: 'zh',
+        },
+        intakeAdherence: Number(document.getElementById('intakeAdherence').value),
+        fluidAdherence: Number(document.getElementById('fluidAdherence').value),
+      };
+
+      const res = await fetch('/api/plan', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+      const data = await res.json();
+      if (!res.ok) { alert(data.error); return; }
+
+      const { plan, practical, bms, bmsDry, contingencies } = data;
+      const kcalInt = plan.expenditure.uncertainty.kcalTotal.interval;
+      document.getElementById('kpiRow').innerHTML = `
+        <div class="kpi"><div class="k">总耗能 (${escapeHtml(plan.expenditure.energyModelUsed)})</div><div class="v">${escapeHtml(plan.expenditure.estimatedKcalTotal)} kcal</div><div class="s">区间 ${Math.round(kcalInt[0])}–${Math.round(kcalInt[1])} kcal</div></div>
+        <div class="kpi"><div class="k">运动中碳水 / 水 / 钠</div><div class="v">${escapeHtml(plan.clinical.intra.carbsPerHour.recommended)} g/h</div><div class="s">${escapeHtml(plan.clinical.intra.fluidPerHour.recommended)} ml/h · ${escapeHtml(plan.clinical.intra.sodiumPerHour.recommended)} mg/h</div></div>
+        <div class="kpi"><div class="k">出汗率 & 湿球温度</div><div class="v">${escapeHtml(plan.expenditure.estimatedSweatRateLPerHour)} L/h</div><div class="s">Twb ${escapeHtml(plan.expenditure.wetBulbC)}°C · 峰值渗透压 ${escapeHtml(bms.summary.peakGastricOsmolalityMOsmKg)} mOsm</div></div>
+        <div class="kpi"><div class="k">最低糖原 SOC / 脱水</div><div class="v">${escapeHtml(bms.summary.minGlycogenSocPct)}%</div><div class="s">肝糖原最低 ${escapeHtml(bms.summary.minLiverSocPct)}% · 脱水 ${escapeHtml(bms.summary.peakDehydrationPct)}%</div></div>
+      `;
+
+      const pts = Array.isArray(bms.timeline) && bms.timeline.length > 0 ? bms.timeline : [{ minute: 0, glycogenSocPct: 0, liverSocPct: 0, muscleSocPct: 0, gastricOsmolalityMOsmKg: 0 }];
+      const dryPts = Array.isArray(bmsDry.timeline) && bmsDry.timeline.length > 0 ? bmsDry.timeline : pts;
+
+      drawLineChart('glycChart', [
+        { color: '#38bdf8', pts: pts.map(p => ({ x: p.minute, y: p.glycogenSocPct })) },
+        { color: '#34d399', pts: pts.map(p => ({ x: p.minute, y: p.liverSocPct })) },
+        { color: '#a78bfa', pts: pts.map(p => ({ x: p.minute, y: p.muscleSocPct })) },
+      ], 140, 20, '#f87171');
+
+      const maxOsm = Math.max(450, bms.summary.peakGastricOsmolalityMOsmKg, bmsDry.summary.peakGastricOsmolalityMOsmKg) + 40;
+      drawLineChart('osmChart', [
+        { color: '#34d399', pts: pts.map(p => ({ x: p.minute, y: p.gastricOsmolalityMOsmKg })) },
+        { color: '#f87171', pts: dryPts.map(p => ({ x: p.minute, y: p.gastricOsmolalityMOsmKg })) },
+      ], maxOsm, 300, '#fbbf24');
+
+      document.getElementById('warningsBox').innerHTML = plan.warnings.length
+        ? plan.warnings.map(w => {
+            const sev = ['info', 'caution', 'critical'].includes(w.severity) ? w.severity : 'info';
+            return `<div class="alert ${sev}"><b>${escapeHtml(w.code)}</b>: ${escapeHtml(w.message || '')}</div>`;
+          }).join('')
+        : '<div class="alert">当前参数处于安全临床区间，无红旗警报。</div>';
+
+      const { planA, planB, planC } = contingencies.scenarios;
+      document.getElementById('planAbcBox').innerHTML = `
+        <div class="alert"><b>Plan A 基准</b>：总碳水 ${escapeHtml(planA.plan.clinical.intra.totalCarbsG)}g · 总水 ${escapeHtml(planA.plan.clinical.intra.totalFluidMl)}ml</div>
+        <div class="alert caution"><b>Plan B 极端热/掉速 (+6°C/+20%)</b>：总碳水 ${escapeHtml(planB.plan.clinical.intra.totalCarbsG)}g · 总水 ${escapeHtml(planB.plan.clinical.intra.totalFluidMl)}ml (+${escapeHtml(contingencies.deltasPlanBvsA.extraFluidMl)}ml)</div>
+        <div class="alert"><b>Plan C 肠胃急救 (低FODMAP 1:0)</b>：${escapeHtml(planC.plan.clinical.intra.carbsPerHour.recommended)} g/h · 纯水/流质守底</div>
+      `;
+      document.getElementById('practicalBox').textContent = practical.oneGlanceSummary;
+    }
+
+    async function runGpx() {
+      const cps = document.getElementById('gpxCheckpoints').value.split(',').map(s => Number(s.trim())).filter(n => Number.isFinite(n) && n > 0);
+      const parseOptPos = (id) => {
+        const raw = document.getElementById(id).value.trim();
+        if (!raw) return undefined;
+        const n = Number(raw);
+        return Number.isFinite(n) && n > 0 ? n : undefined;
+      };
+      const gelCarbsG = parseOptPos('gpxGelCarbsG');
+      const flaskVolumeMl = parseOptPos('gpxFlaskMl');
+      const saltCapSodiumMg = parseOptPos('gpxSaltMg');
+
+      const body = {
+        planInput: {
+          athlete: { weightKg: 66, giTraining: 'Well', sweatRateProfile: 'Normal', sweatSodiumProfile: 'normal' },
+          activity: {
+            sport: 'trail_running',
+            sessionIntent: 'a_race',
+            durationMinutes: Number(document.getElementById('gpxDuration').value),
+            tempC: 20,
+            tempRangeC: { low: Number(document.getElementById('gpxTempLow').value), high: Number(document.getElementById('gpxTempHigh').value) },
+            startTimeMinutes: Number(document.getElementById('gpxStartHour').value) * 60,
+            isOvernightEvent: Number(document.getElementById('gpxDuration').value) >= 600,
+          },
+          lang: 'zh',
+        },
+        gpxXml: document.getElementById('gpxXmlInput').value,
+        checkpoints: cps,
+        ...(gelCarbsG !== undefined ? { gelCarbsG } : {}),
+        ...(flaskVolumeMl !== undefined ? { flaskVolumeMl } : {}),
+        ...(saltCapSodiumMg !== undefined ? { saltCapSodiumMg } : {}),
+      };
+      const res = await fetch('/api/course', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+      const data = await res.json();
+      if (!res.ok) { alert(data.error); return; }
+      const cs = data.courseSummary;
+      document.getElementById('gpxSummary').textContent =
+        `总里程 ${cs.totalDistanceKm} km ｜ 累计爬升 +${cs.totalElevationGainM}m / 下降 -${cs.totalElevationLossM}m ｜ 守恒核对: ${data.totalsCheck.carbsG}g 碳水 / ${data.totalsCheck.fluidMl}ml 水 / ${data.totalsCheck.sodiumMg}mg 钠`;
+      document.getElementById('gpxTableBody').innerHTML = data.segments.map(s => {
+        const sc = s.suggestedCarry;
+        const carryParts = [];
+        if (sc.gelsCount !== null) carryParts.push(`${sc.gelsCount}支胶(${sc.gelCarbsGUsed}g)`);
+        if (sc.flasksCount !== null) carryParts.push(`${sc.flasksCount}壶(${sc.flaskVolumeMlUsed}ml)`);
+        if (sc.saltCapsCount !== null) carryParts.push(`${sc.saltCapsCount}粒盐丸(${sc.saltCapSodiumMgUsed}mg)`);
+        if (sc.caffeineDoseMg) carryParts.push(`☕${sc.caffeineDoseMg}mg`);
+        const carryText = carryParts.length > 0 ? carryParts.join(' · ') : '纯数值输出（填左侧规格可换算）';
+        return `
+        <tr>
+          <td><b>${escapeHtml(s.fromLabel)} → ${escapeHtml(s.toLabel)}</b></td>
+          <td>${escapeHtml(s.distanceKm)}km (+${escapeHtml(s.elevationGainM)}/-${escapeHtml(s.elevationLossM)}m)</td>
+          <td>${escapeHtml(s.estimatedStartClock || '--')}→${escapeHtml(s.estimatedArrivalClock || '--')} (${escapeHtml(s.estimatedDurationMinutes)}m)</td>
+          <td>${escapeHtml(s.segmentTempC)}°C</td>
+          <td>${escapeHtml(s.carbsG)}g / ${escapeHtml(s.fluidMl)}ml / ${escapeHtml(s.sodiumMg)}mg</td>
+          <td>${escapeHtml(carryText)}</td>
+          <td>${escapeHtml(s.segmentAlerts.join(', ') || '-')}</td>
+        </tr>
+      `;
+      }).join('');
+    }
+
+    async function runMulti() {
+      const mode = document.getElementById('multiPreset').value;
+      let payload;
+      if (mode === 'weekend_b2b') {
+        payload = {
+          athlete: { weightKg: 68, sex: 'male', giTraining: 'Moderate' },
+          sessions: [
+            { id: 'Sat 32K Long Run', dayIndex: 1, startHourLocal: 7, activity: { sport: 'road_running', durationMinutes: 170, distanceKm: 32, tempC: 24 }, actualRecoveryCarbsG: 140, actualRecoveryFluidMl: 1200 },
+            { id: 'Sun 18K Tempo', dayIndex: 2, startHourLocal: 7.5, activity: { sport: 'road_running', durationMinutes: 95, distanceKm: 18, tempC: 24 } },
+          ],
+          dailyIntakes: [{ dayIndex: 1, totalIntakeKcal: 2600 }, { dayIndex: 2, totalIntakeKcal: 2800 }],
+        };
+      } else if (mode === 'stage_3day') {
+        payload = {
+          athlete: { weightKg: 62, sex: 'female', giTraining: 'Moderate' },
+          sessions: [
+            { id: 'Day1 Mountain 22K', dayIndex: 1, startHourLocal: 8, activity: { sport: 'hiking', durationMinutes: 360, distanceKm: 22, elevationGainM: 1400, packWeightKg: 10, altitudeM: 3200, tempC: 12 }, actualRecoveryCarbsG: 160 },
+            { id: 'Day2 Summit Pass 24K', dayIndex: 2, startHourLocal: 7.5, activity: { sport: 'hiking', durationMinutes: 400, distanceKm: 24, elevationGainM: 1600, elevationLossM: 1400, packWeightKg: 10, altitudeM: 3600, tempC: 10 }, actualRecoveryCarbsG: 180 },
+            { id: 'Day3 Descent 18K', dayIndex: 3, startHourLocal: 8, activity: { sport: 'hiking', durationMinutes: 280, distanceKm: 18, elevationLossM: 1600, packWeightKg: 9, altitudeM: 2800, tempC: 14 } },
+          ],
+          dailyIntakes: [{ dayIndex: 1, totalIntakeKcal: 2300 }, { dayIndex: 2, totalIntakeKcal: 2400 }, { dayIndex: 3, totalIntakeKcal: 2500 }],
+        };
+      } else {
+        payload = {
+          athlete: { weightKg: 72, sex: 'male', giTraining: 'Moderate' },
+          sessions: [
+            { id: 'AM Match 90m', dayIndex: 1, startHourLocal: 9, activity: { sport: 'soccer', durationMinutes: 90, hrZone: '80-90', tempC: 28 }, actualRecoveryCarbsG: 120, actualRecoveryFluidMl: 1000 },
+            { id: 'PM Match 90m', dayIndex: 1, startHourLocal: 14.5, activity: { sport: 'soccer', durationMinutes: 90, hrZone: '80-90', tempC: 30 } },
+          ],
+          dailyIntakes: [{ dayIndex: 1, totalIntakeKcal: 3600 }],
+        };
+      }
+
+      const res = await fetch('/api/multiday', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+      const data = await res.json();
+      if (!res.ok) { alert(data.error); return; }
+
+      document.getElementById('multiAlerts').innerHTML = data.scheduleAlerts.length
+        ? data.scheduleAlerts.map(a => `<div class="alert caution"><b>${escapeHtml(a)}</b></div>`).join('')
+        : '<div class="alert">跨日恢复状态良好，无累积赤字红旗。</div>';
+
+      document.getElementById('multiSessionBody').innerHTML = data.sessions.map(s => `
+        <tr>
+          <td><b>Day ${escapeHtml(s.dayIndex)} · ${escapeHtml(s.id)}</b></td>
+          <td>${escapeHtml(s.enteringState.glycogenPct)}%</td>
+          <td>${escapeHtml(s.enteringState.eimdIndex)}</td>
+          <td>${escapeHtml([s.enteringState.injectedDepletedFlag ? '低糖原保护' : '', s.enteringState.injectedFatiguedReadiness ? '疲劳态降压' : '', s.enteringState.carriedFluidDeficitMl > 0 ? `+${s.enteringState.carriedFluidDeficitMl}ml脱水滚存` : ''].filter(Boolean).join(' · ') || '正常')}</td>
+          <td>${escapeHtml(s.plan.expenditure.estimatedKcalTotal)} kcal</td>
+          <td>糖原 ${escapeHtml(s.exitingState.glycogenPct)}% · EIMD ${escapeHtml(s.exitingState.eimdIndex)}</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('multiDailyBody').innerHTML = data.dailySummaries.map(d => `
+        <tr>
+          <td><b>Day ${escapeHtml(d.dayIndex)}</b></td>
+          <td>${escapeHtml(d.totalExerciseKcal)} kcal</td>
+          <td>≥ ${escapeHtml(d.recommendedMinDailyKcalForEa45)} kcal</td>
+          <td>${d.reportedIntakeKcal !== undefined ? `${escapeHtml(d.reportedIntakeKcal)} kcal (EA=${escapeHtml(d.estimatedEnergyAvailabilityKcalPerKgFfm)})` : '-'}</td>
+          <td>${escapeHtml(d.recommendedDailyCarbsG)}g 碳水 / ${escapeHtml(d.recommendedDailyProteinG)}g 蛋白</td>
+          <td><b>${escapeHtml(d.redsRiskLevel)}</b></td>
+        </tr>
+      `).join('');
+    }
+
+    async function init() {
+      const meta = await (await fetch('/api/meta')).json();
+      presetsCache = meta.presets;
+      const sel = document.getElementById('sportSelect');
+      sel.innerHTML = meta.sports.map(s => `<option value="${escapeHtml(s.id)}" ${s.id === 'trail_running' ? 'selected' : ''}>${escapeHtml(s.nameZh)} (${s.supportTier === 'tier1_consensus' ? 'Tier1' : 'Tier2'})</option>`).join('');
+      document.getElementById('presetSelect').addEventListener('change', e => {
+        const p = presetsCache[e.target.value];
+        if (!p) return;
+        activePresetMeta = {
+          sweatRateProfile: p.athlete.sweatRateProfile || 'Normal',
+          sweatSodiumProfile: p.athlete.sweatSodiumProfile || 'normal',
+          goal: p.athlete.goal || 'performance',
+          sessionIntent: p.activity.sessionIntent || 'training',
+          altitudeM: p.activity.altitudeM,
+          powerWatts: p.activity.powerWatts,
+          isIndoor: p.activity.isIndoor,
+          drafting: p.activity.drafting,
+          wind: p.activity.wind,
+        };
+        document.getElementById('weightKg').value = p.athlete.weightKg;
+        document.getElementById('giTraining').value = p.athlete.giTraining || 'Moderate';
+        document.getElementById('durationMinutes').value = p.activity.durationMinutes;
+        document.getElementById('distanceKm').value = p.activity.distanceKm || '';
+        document.getElementById('elevationGainM').value = p.activity.elevationGainM || 0;
+        document.getElementById('tempC').value = p.activity.tempC ?? 20;
+        document.getElementById('humidityPct').value = p.activity.humidityPct ?? 55;
+        document.getElementById('hrZone').value = p.activity.hrZone || '70-80';
+        const matchSport = meta.sports.find(s => s.id === p.activity.sport) || meta.sports.find(s => p.activity.sport.includes('run') ? s.id === 'road_running' : p.activity.sport.includes('strength') ? s.id === 'strength_hypertrophy' : p.activity.sport.includes('badminton') ? s.id === 'racket_sports' : false);
+        if (matchSport) sel.value = matchSport.id;
+        runBms();
+      });
+      document.getElementById('runBmsBtn').addEventListener('click', runBms);
+      document.getElementById('runGpxBtn').addEventListener('click', runGpx);
+      document.getElementById('runMultiBtn').addEventListener('click', runMulti);
+      await Promise.all([runBms(), runGpx(), runMulti()]);
+    }
+    init();
+  </script>
+</body>
+</html>

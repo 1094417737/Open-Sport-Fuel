@@ -1,0 +1,23 @@
+name: Physiology / Literature Evidence Discussion
+description: Propose a formula refinement or calibration check backed by peer-reviewed literature (DOI)
+title: "[Evidence]: "
+labels: ["evidence"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Open-Sport-Fuel follows an **Evidence-as-Code** policy. Formula changes require peer-reviewed citations (DOI / PMID) rather than unverified heuristics.
+  - type: input
+    id: citation
+    attributes:
+      label: Peer-Reviewed Citation & DOI / PMID
+      placeholder: "e.g., Podlogar et al. (2022) Med Sci Sports Exerc, DOI: 10.1249/..."
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Physiological Mechanism & Current SDK Discrepancy
+      placeholder: Explain the measured cohort parameters, published findings, and how current SDK outputs compare.
+    validations:
+      required: true

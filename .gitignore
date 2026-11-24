@@ -1,0 +1,11 @@
+node_modules/
+dist/
+*.tsbuildinfo
+*.tgz
+.env
+.env.local
+coverage/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

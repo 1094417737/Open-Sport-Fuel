@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Private Security / Safety Guardrail Report (Email)
+    url: mailto:hasu-trail@foxmail.com
+    about: Report security vulnerabilities or clinical guardrail bypasses privately via email.

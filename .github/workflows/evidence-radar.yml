@@ -1,0 +1,35 @@
+name: Evidence Radar (Manual Literature Scan)
+
+on:
+  workflow_dispatch:
+    inputs:
+      lookback_days:
+        description: 'PubMed lookback window in days'
+        required: false
+        default: '30'
+
+permissions:
+  contents: read
+
+jobs:
+  scan-literature:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies & build core
+        run: |
+          npm ci
+          npm run build -w @open-sport-fuel/core
+
+      - name: Run Literature Scan Report
+        run: |
+          DAYS="${{ github.event.inputs.lookback_days || '30' }}"
+          npx tsx scripts/evidence-radar/index.ts --days=${DAYS} --max=5

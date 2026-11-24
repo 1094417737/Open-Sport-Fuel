@@ -1,0 +1,54 @@
+{
+  "name": "@open-sport-fuel/adapters",
+  "version": "0.4.0",
+  "description": "Explicit-timezone wearable IR normalizers with wrist-sensor bias guards for Open Wearables, Garmin, Strava, and Zepp.",
+  "license": "MIT",
+  "author": "1094417737 <hasu-trail@foxmail.com>",
+  "homepage": "https://github.com/1094417737/Open-Sport-Fuel#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/1094417737/Open-Sport-Fuel.git",
+    "directory": "packages/adapters"
+  },
+  "bugs": {
+    "url": "https://github.com/1094417737/Open-Sport-Fuel/issues",
+    "email": "hasu-trail@foxmail.com"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "wearables",
+    "garmin",
+    "strava",
+    "zepp",
+    "sports-nutrition",
+    "open-sport-fuel"
+  ],
+  "scripts": {
+    "build": "node -e \"fs.rmSync('dist',{recursive:true,force:true});fs.rmSync('tsconfig.tsbuildinfo',{force:true})\" && tsc -p tsconfig.json"
+  },
+  "peerDependencies": {
+    "@open-sport-fuel/core": "^0.4.0"
+  },
+  "devDependencies": {
+    "@open-sport-fuel/core": "0.4.0"
+  }
+}

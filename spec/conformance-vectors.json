@@ -1,0 +1,627 @@
+{
+  "specVersion": "0.4.0",
+  "generatedAt": "2026-11-24T09:28:53.832Z",
+  "vectorCount": 13,
+  "vectors": [
+    {
+      "id": "marathon_road_3h30",
+      "description": "3.5h road marathon at 22C with 1:0.8 dual-transport carbs (World Athletics 2019)",
+      "input": {
+        "athlete": {
+          "weightKg": 68,
+          "giTraining": "Moderate",
+          "sweatRateProfile": "Normal",
+          "sweatSodiumProfile": "normal"
+        },
+        "activity": {
+          "sport": "running",
+          "sessionIntent": "a_race",
+          "durationMinutes": 210,
+          "distanceKm": 42.2,
+          "elevationGainM": 120,
+          "hrZone": "70-80",
+          "tempC": 22,
+          "hoursBeforeStart": 3,
+          "homemadeRatio": "1:0.8"
+        },
+        "protocol": "consensus-acsm-2016",
+        "lang": "en"
+      },
+      "expected": {
+        "applicability": "applicable_healthy_adult",
+        "sportId": "road_running",
+        "supportTier": "tier1_consensus",
+        "energyModelUsed": "foot_minetti_pandolf",
+        "provenanceHash": "osf4_e79efd6a169c8dc2",
+        "kcalRange": [
+          2471,
+          3020
+        ],
+        "sweatRateRangeLPerHour": [
+          0.88,
+          1.2
+        ],
+        "preCaffeineMaxMg": 200,
+        "intraMaxConcentrationPct": 8,
+        "postImmediateFluidMl": 1106,
+        "requiredWarningCodes": []
+      }
+    },
+    {
+      "id": "trail_50k_altitude",
+      "description": "7h 50km trail ultra with +2800m vertical and 2600m altitude (Minetti + Wehrlin-Hallen)",
+      "input": {
+        "athlete": {
+          "weightKg": 65,
+          "giTraining": "Well",
+          "sweatRateProfile": "High",
+          "sweatSodiumProfile": "heavy"
+        },
+        "activity": {
+          "sport": "trail_running",
+          "sessionIntent": "a_race",
+          "durationMinutes": 420,
+          "distanceKm": 50,
+          "elevationGainM": 2800,
+          "elevationLossM": 2800,
+          "altitudeM": 2600,
+          "hrZone": "70-80",
+          "tempC": 27,
+          "humidityPct": 75,
+          "hoursBeforeStart": 3
+        },
+        "protocol": "modern-endurance-2024",
+        "lang": "en"
+      },
+      "expected": {
+        "applicability": "applicable_healthy_adult",
+        "sportId": "trail_running",
+        "supportTier": "tier1_consensus",
+        "energyModelUsed": "foot_minetti_pandolf",
+        "provenanceHash": "osf4_21b0c9121c439894",
+        "kcalRange": [
+          3329,
+          4069
+        ],
+        "sweatRateRangeLPerHour": [
+          1.07,
+          1.45
+        ],
+        "preCaffeineMaxMg": 200,
+        "intraMaxConcentrationPct": 9,
+        "postImmediateFluidMl": 1200,
+        "requiredWarningCodes": [
+          "EIMD_GLYCOGEN_IMPAIRMENT_48H"
+        ]
+      }
+    },
+    {
+      "id": "cycling_alpine_3000m_climb",
+      "description": "4h 100km cycling with 3000m climb — Martin (1998) Newtonian model without double-counting",
+      "input": {
+        "athlete": {
+          "weightKg": 70,
+          "giTraining": "Well"
+        },
+        "activity": {
+          "sport": "cycling",
+          "durationMinutes": 240,
+          "distanceKm": 100,
+          "elevationGainM": 3000,
+          "hrZone": "70-80",
+          "tempC": 20
+        },
+        "lang": "en"
+      },
+      "expected": {
+        "applicability": "applicable_healthy_adult",
+        "sportId": "cycling",
+        "supportTier": "tier1_consensus",
+        "energyModelUsed": "wheeled_martin_newton",
+        "provenanceHash": "osf4_891b10aa4a15ad1d",
+        "kcalRange": [
+          3604,
+          4404
+        ],
+        "sweatRateRangeLPerHour": [
+          0.78,
+          1.06
+        ],
+        "preCaffeineMaxMg": 200,
+        "intraMaxConcentrationPct": 8,
+        "postImmediateFluidMl": 1165,
+        "requiredWarningCodes": []
+      }
+    },
+    {
+      "id": "rowing_erg_150w_delta_eff",
+      "description": "60m indoor rowing at 150W — sport-specific ~18% gross efficiency (higher kcal than cycling)",
+      "input": {
+        "athlete": {
+          "weightKg": 75
+        },
+        "activity": {
+          "sport": "rowing",
+          "durationMinutes": 60,
+          "powerWatts": 150,
+          "isIndoor": true,
+          "hrZone": "70-80",
+          "tempC": 22
+        },
+        "lang": "en"
+      },
+      "expected": {
+        "applicability": "applicable_healthy_adult",
+        "sportId": "rowing",
+        "supportTier": "tier2_applied",
+        "energyModelUsed": "power_delta_efficiency",
+        "provenanceHash": "osf4_1d4f5f1a7e00f43c",
+        "kcalRange": [
+          714,
+          872
+        ],
+        "sweatRateRangeLPerHour": [
+          0.82,
+          1.12
+        ],
+        "preCaffeineMaxMg": 200,
+        "intraMaxConcentrationPct": 8,
+        "postImmediateFluidMl": 300,
+        "requiredWarningCodes": []
+      }
+    },
+    {
+      "id": "swimming_2h30_hypotonic_cap",
+      "description": "2.5h endurance swimming — enforces <=6% hypotonic cap and verifies 11.4% hypertonic rejection",
+      "input": {
+        "athlete": {
+          "weightKg": 68,
+          "giTraining": "Moderate"
+        },
+        "activity": {
+          "sport": "swimming",
+          "durationMinutes": 150,
+          "distanceKm": 6,
+          "hrZone": "70-80",
+          "tempC": 27,
+          "waterTempC": 27
+        },
+        "lang": "en"
+      },
+      "expected": {
+        "applicability": "applicable_healthy_adult",
+        "sportId": "swimming",
+        "supportTier": "tier1_consensus",
+        "energyModelUsed": "aquatic_hydrodynamic",
+        "provenanceHash": "osf4_7568c558ffebc9f8",
+        "kcalRange": [
+          1347,
+          1647
+        ],
+        "sweatRateRangeLPerHour": [
+          0.13,
+          0.17
+        ],
+        "preCaffeineMaxMg": 200,
+        "intraMaxConcentrationPct": 6,
+        "postImmediateFluidMl": 300,
+        "requiredWarningCodes": [
+          "ISOTONIC_SWIM_CAP_6PCT"
+        ]
+      },
+      "manifestChecks": [
+        {
+          "label": "Rejects 11.4% hypertonic swim bottle",
+          "items": [
+            {
+              "phase": "intra",
+              "name": "Over-concentrated drink",
+              "carbsG": 114,
+              "fluidMl": 1000,
+              "sodiumMg": 600
+            }
+          ],
+          "expectedPass": false,
+          "requiredViolationCodes": [
+            "INTRA_CONCENTRATION_EXCEEDS_CAP"
+          ]
+        },
+        {
+          "label": "Passes 5.5% hypotonic swim bottle",
+          "items": [
+            {
+              "phase": "intra",
+              "name": "Hypotonic swim bottle",
+              "carbsG": 28,
+              "glucoseG": 20,
+              "fructoseG": 8,
+              "fluidMl": 510,
+              "sodiumMg": 500
+            }
+          ],
+          "expectedPass": true,
+          "requiredViolationCodes": []
+        }
+      ]
+    },
+    {
+      "id": "pediatric_youth_soccer_safety",
+      "description": "12-year-old soccer athlete — hard 0mg caffeine & no creatine clinical gatekeeper",
+      "input": {
+        "athlete": {
+          "weightKg": 42,
+          "ageYears": 12,
+          "caffeineHabitual": true
+        },
+        "activity": {
+          "sport": "soccer",
+          "durationMinutes": 75,
+          "hrZone": "70-80",
+          "tempC": 24
+        },
+        "lang": "en"
+      },
+      "expected": {
+        "applicability": "youth_educational_guardrails_only",
+        "sportId": "team_intermittent",
+        "supportTier": "tier1_consensus",
+        "energyModelUsed": "sport_met_capped",
+        "provenanceHash": "osf4_df30d20d6a06b2bf",
+        "kcalRange": [
+          378,
+          462
+        ],
+        "sweatRateRangeLPerHour": [
+          0.3,
+          0.4
+        ],
+        "preCaffeineMaxMg": 0,
+        "intraMaxConcentrationPct": 8,
+        "postImmediateFluidMl": 300,
+        "requiredWarningCodes": [
+          "ADOLESCENT_SAFETY_GUARD"
+        ]
+      },
+      "manifestChecks": [
+        {
+          "label": "Rejects caffeinated pre-workout for 12-year-old",
+          "items": [
+            {
+              "phase": "pre",
+              "name": "Energy Drink",
+              "carbsG": 30,
+              "fluidMl": 300,
+              "caffeineMg": 120,
+              "digestSpeed": "fast"
+            }
+          ],
+          "expectedPass": false,
+          "requiredViolationCodes": [
+            "PRE_CAFFEINE_EXCEEDS_CEILING"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wetbulb_uncompensable_heat_abort",
+      "description": "35C + 90% RH (Twb ~33.5C) — triggers critical Vecellio/Stull wet-bulb abort warning",
+      "input": {
+        "athlete": {
+          "weightKg": 70
+        },
+        "activity": {
+          "sport": "road_running",
+          "durationMinutes": 90,
+          "distanceKm": 15,
+          "hrZone": "70-80",
+          "tempC": 35,
+          "humidityPct": 90
+        },
+        "lang": "en"
+      },
+      "expected": {
+        "applicability": "applicable_healthy_adult",
+        "sportId": "road_running",
+        "supportTier": "tier1_consensus",
+        "energyModelUsed": "foot_minetti_pandolf",
+        "provenanceHash": "osf4_5fe440a72e0b911f",
+        "kcalRange": [
+          907,
+          1109
+        ],
+        "sweatRateRangeLPerHour": [
+          2.04,
+          2.76
+        ],
+        "preCaffeineMaxMg": 200,
+        "intraMaxConcentrationPct": 8,
+        "postImmediateFluidMl": 1200,
+        "requiredWarningCodes": [
+          "CRITICAL_UNCOMPENSABLE_HEAT_ABORT"
+        ]
+      }
+    },
+    {
+      "id": "combat_weigh_in_rehydration_ors",
+      "description": "Combat athlete with 3000ml weigh-in deficit — verifies safe ORS bounds & rejects 4500mg/L brine",
+      "input": {
+        "athlete": {
+          "weightKg": 70
+        },
+        "activity": {
+          "sport": "combat_sports",
+          "durationMinutes": 60,
+          "baselineFluidDeficitMl": 3000,
+          "hrZone": "80-90",
+          "tempC": 24,
+          "hoursUntilNextSession": 3
+        },
+        "lang": "en"
+      },
+      "expected": {
+        "applicability": "applicable_healthy_adult",
+        "sportId": "combat_sports",
+        "supportTier": "tier1_consensus",
+        "energyModelUsed": "sport_met_capped",
+        "provenanceHash": "osf4_90f7a9b821b46364",
+        "kcalRange": [
+          653,
+          798
+        ],
+        "sweatRateRangeLPerHour": [
+          0.98,
+          1.32
+        ],
+        "preCaffeineMaxMg": 200,
+        "intraMaxConcentrationPct": 8,
+        "postImmediateFluidMl": 1200,
+        "requiredWarningCodes": [
+          "WEIGHT_CUT_OR_MULTIDAY_DEFICIT_ACTIVE"
+        ]
+      },
+      "manifestChecks": [
+        {
+          "label": "Rejects 4500 mg/L hypertonic brine",
+          "items": [
+            {
+              "phase": "post",
+              "name": "Hypertonic Brine",
+              "carbsG": 60,
+              "proteinG": 25,
+              "fluidMl": 800,
+              "sodiumMg": 3600
+            }
+          ],
+          "expectedPass": false,
+          "requiredViolationCodes": [
+            "POST_ORS_HYPERTONIC_BRINE_RISK"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tournament_racket_4h_transition",
+      "description": "Racket sports tournament with 4h until next match — triggers rapid transition refuel (1.1 g/kg/h * 4h)",
+      "input": {
+        "athlete": {
+          "weightKg": 70
+        },
+        "activity": {
+          "sport": "tennis",
+          "durationMinutes": 120,
+          "hrZone": "70-80",
+          "tempC": 28,
+          "hoursUntilNextSession": 4
+        },
+        "lang": "en"
+      },
+      "expected": {
+        "applicability": "applicable_healthy_adult",
+        "sportId": "racket_sports",
+        "supportTier": "tier1_consensus",
+        "energyModelUsed": "sport_met_capped",
+        "provenanceHash": "osf4_9f77cb3c814a65af",
+        "kcalRange": [
+          945,
+          1155
+        ],
+        "sweatRateRangeLPerHour": [
+          0.64,
+          0.86
+        ],
+        "preCaffeineMaxMg": 200,
+        "intraMaxConcentrationPct": 8,
+        "postImmediateFluidMl": 516,
+        "requiredWarningCodes": []
+      }
+    },
+    {
+      "id": "rehab_bone_stress_overrides_fat_loss",
+      "description": "Bone stress injury with fat_loss + fasted intent — clinical gatekeeper forces REDs override",
+      "input": {
+        "athlete": {
+          "weightKg": 58,
+          "sex": "female",
+          "goal": "fat_loss"
+        },
+        "activity": {
+          "sport": "road_running",
+          "durationMinutes": 60,
+          "isFasted": true,
+          "rehabTarget": "bone_stress",
+          "hrZone": "60-70",
+          "tempC": 20
+        },
+        "lang": "en"
+      },
+      "expected": {
+        "applicability": "applicable_healthy_adult",
+        "sportId": "road_running",
+        "supportTier": "tier1_consensus",
+        "energyModelUsed": "sport_met_capped",
+        "provenanceHash": "osf4_2167dc10263ec843",
+        "kcalRange": [
+          309,
+          377
+        ],
+        "sweatRateRangeLPerHour": [
+          0.31,
+          0.43
+        ],
+        "preCaffeineMaxMg": 193,
+        "intraMaxConcentrationPct": 8,
+        "postImmediateFluidMl": 300,
+        "requiredWarningCodes": [
+          "REHAB_ENERGY_DEFICIT_CONFLICT",
+          "REHAB_BONE_STRESS_CALCIUM"
+        ]
+      }
+    },
+    {
+      "id": "diurnal_24h_ultra_heat_and_cold",
+      "description": "24h trail ultra spanning 4C to 36C — Parton-Logan thermal integration fires BOTH heat and cold alerts",
+      "input": {
+        "athlete": {
+          "weightKg": 66,
+          "giTraining": "Well"
+        },
+        "activity": {
+          "sport": "trail_running",
+          "durationMinutes": 1440,
+          "distanceKm": 100,
+          "elevationGainM": 5000,
+          "elevationLossM": 5000,
+          "tempC": 20,
+          "tempRangeC": {
+            "low": 4,
+            "high": 36
+          },
+          "startTimeMinutes": 360,
+          "isOvernightEvent": true,
+          "hrZone": "60-70"
+        },
+        "lang": "en"
+      },
+      "expected": {
+        "applicability": "applicable_healthy_adult",
+        "sportId": "trail_running",
+        "supportTier": "tier1_consensus",
+        "energyModelUsed": "foot_minetti_pandolf",
+        "provenanceHash": "osf4_fdeb5c262ac6eb97",
+        "kcalRange": [
+          7261,
+          8875
+        ],
+        "sweatRateRangeLPerHour": [
+          0.37,
+          0.51
+        ],
+        "preCaffeineMaxMg": 200,
+        "intraMaxConcentrationPct": 8,
+        "postImmediateFluidMl": 1200,
+        "requiredWarningCodes": [
+          "UNACCLIMATED_HEAT_STRESS",
+          "COLD_WEATHER_ENERGY_AND_FLUID_GUARD"
+        ]
+      }
+    },
+    {
+      "id": "out_of_scope_tier3_honest_fallback",
+      "description": "Unmodeled niche sport (\"paragliding\") — honest Tier-3 generic MET fallback with explicit warning",
+      "input": {
+        "athlete": {
+          "weightKg": 70
+        },
+        "activity": {
+          "sport": "paragliding",
+          "durationMinutes": 90,
+          "hrZone": "50-60",
+          "tempC": 18
+        },
+        "lang": "en"
+      },
+      "expected": {
+        "applicability": "applicable_healthy_adult",
+        "sportId": "paragliding",
+        "supportTier": "tier3_generic_met",
+        "energyModelUsed": "sport_met_capped",
+        "provenanceHash": "osf4_b1cab1b2e46f518f",
+        "kcalRange": [
+          306,
+          374
+        ],
+        "sweatRateRangeLPerHour": [
+          0.13,
+          0.17
+        ],
+        "preCaffeineMaxMg": 200,
+        "intraMaxConcentrationPct": 8,
+        "postImmediateFluidMl": 300,
+        "requiredWarningCodes": [
+          "OUT_OF_SCOPE_GENERIC_MET_FALLBACK"
+        ]
+      }
+    },
+    {
+      "id": "medical_exclusion_chronic_diabetes_refusal",
+      "description": "Chronic medical condition (diabetes_t1) — hard medical exclusion refusal (zero dosing & verifier reject)",
+      "input": {
+        "athlete": {
+          "weightKg": 68,
+          "medicalConditions": [
+            "diabetes_t1"
+          ]
+        },
+        "activity": {
+          "sport": "road_running",
+          "sessionIntent": "a_race",
+          "durationMinutes": 150,
+          "tempC": 20
+        },
+        "lang": "en"
+      },
+      "expected": {
+        "applicability": "not_applicable_medical_referral",
+        "sportId": "road_running",
+        "supportTier": "tier1_consensus",
+        "energyModelUsed": "sport_met_capped",
+        "provenanceHash": "osf4_b3e142d44164edad",
+        "kcalRange": [
+          0,
+          0
+        ],
+        "sweatRateRangeLPerHour": [
+          0,
+          0
+        ],
+        "preCaffeineMaxMg": 0,
+        "intraMaxConcentrationPct": 0,
+        "postImmediateFluidMl": 0,
+        "requiredWarningCodes": [
+          "MEDICAL_EXCLUSION_DO_NOT_USE"
+        ],
+        "forbiddenWarningCodes": [
+          "TRAIN_LOW_PROTOCOL_ACTIVE"
+        ]
+      },
+      "manifestChecks": [
+        {
+          "label": "Rejects any self-directed manifest when medically excluded",
+          "items": [
+            {
+              "phase": "intra",
+              "name": "Sports drink",
+              "carbsG": 30,
+              "fluidMl": 500,
+              "sodiumMg": 300
+            }
+          ],
+          "expectedPass": false,
+          "requiredViolationCodes": [
+            "MEDICAL_EXCLUSION_DO_NOT_USE"
+          ]
+        }
+      ]
+    }
+  ]
+}

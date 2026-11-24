@@ -1,0 +1,45 @@
+{
+  "name": "open-sport-fuel",
+  "version": "0.4.0",
+  "private": true,
+  "description": "Deterministic, first-principles open-source sports nutrition & dynamic fueling calculation standard, verifier, GPX planner, multi-day engine, wearable adapters, and MCP server for developers and AI agents.",
+  "license": "MIT",
+  "author": "1094417737 <hasu-trail@foxmail.com>",
+  "homepage": "https://github.com/1094417737/Open-Sport-Fuel#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/1094417737/Open-Sport-Fuel.git"
+  },
+  "bugs": {
+    "url": "https://github.com/1094417737/Open-Sport-Fuel/issues",
+    "email": "hasu-trail@foxmail.com"
+  },
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build -w @open-sport-fuel/core && npm run build -w @open-sport-fuel/portions && npm run build -w @open-sport-fuel/adapters && npm run build -w @open-sport-fuel/mcp-server",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "spec:export": "tsx scripts/export-spec.ts",
+    "spec:check": "tsx scripts/export-spec.ts --check",
+    "shadow:audit": "tsx scripts/shadow-test/index.ts",
+    "shadow:check": "tsx scripts/shadow-test/index.ts --check",
+    "benchmark:cohorts": "tsx scripts/shadow-test/cohort-benchmark.ts",
+    "benchmark:check": "tsx scripts/shadow-test/cohort-benchmark.ts --check",
+    "playground": "tsx scripts/playground-server.ts",
+    "example:quickstart": "tsx examples/quickstart.ts",
+    "example:agent": "tsx examples/ai-agent-flow.ts",
+    "example:bms": "tsx examples/bms-and-scenarios.ts",
+    "radar:scan": "tsx scripts/evidence-radar/index.ts --days=180 --max=4",
+    "radar:weekly": "tsx scripts/evidence-radar/index.ts --days=14 --max=5"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^3.0.5"
+  }
+}

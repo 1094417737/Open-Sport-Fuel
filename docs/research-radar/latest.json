@@ -1,0 +1,592 @@
+{
+  "generatedAt": "2026-11-23T10:38:08.934Z",
+  "lookbackDays": 180,
+  "totalScanned": 20,
+  "counts": {
+    "tier1": 4,
+    "tier2": 8,
+    "tier3": 8
+  },
+  "papers": [
+    {
+      "article": {
+        "pmid": "43007647",
+        "title": "The Influence of Protein on Beverage Hydration Efficacy: A Systematic Review and Meta-analysis",
+        "authors": [
+          "Gibbons FR",
+          "Mougin L",
+          "Nuttall H",
+          "Macrae HZ"
+        ],
+        "journal": "Sports medicine (Auckland, N.Z.)",
+        "pubDate": "2026 Nov 10",
+        "doi": "10.1007/s40279-026-02577-3",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/43007647/",
+        "pubTypes": [
+          "Journal Article",
+          "Systematic Review"
+        ]
+      },
+      "topicId": "hydration_sodium_heat",
+      "topicNameZh": "出汗率、汗钠补充与高温/低钠血症防线",
+      "grade": "tier1_consensus_or_meta",
+      "gradeLabelZh": "Tier 1 · 共识声明 / 系统综述 / Meta 分析（高优先人工复核）",
+      "reviewAction": "priority_human_review",
+      "detectedSignals": [
+        "运动后恢复 / 蛋白质与肌酸"
+      ],
+      "affectedBaseline": "70% sweat sodium replacement (200-1500 mg/h), HIGH_FLUID_WARN >= 800 ml/h, 125-150% post fluid recovery"
+    },
+    {
+      "article": {
+        "pmid": "42826085",
+        "title": "Creatine supplementation in soccer players: a systematic review",
+        "authors": [
+          "Ashtary-Larky D",
+          "Candow DG",
+          "Antonio J",
+          "Quiceno C"
+        ],
+        "journal": "Journal of the International Society of Sports Nutrition",
+        "pubDate": "2026 Dec 31",
+        "doi": "10.1080/15502783.2026.2735569",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42826085/",
+        "pubTypes": [
+          "Systematic Review",
+          "Journal Article"
+        ]
+      },
+      "topicId": "recovery_protein_strength",
+      "topicNameZh": "运动后恢复、蛋白质合成与肌酸研究",
+      "grade": "tier1_consensus_or_meta",
+      "gradeLabelZh": "Tier 1 · 共识声明 / 系统综述 / Meta 分析（高优先人工复核）",
+      "reviewAction": "priority_human_review",
+      "detectedSignals": [
+        "运动后恢复 / 蛋白质与肌酸"
+      ],
+      "affectedBaseline": "postProteinGPerKg (0.30-0.40 g/kg, cap 45g), urgent glycogen resynthesis (1.0-1.2 g/kg/h), creatine 3-5 g/day"
+    },
+    {
+      "article": {
+        "pmid": "42765482",
+        "title": "Resistance training combined with creatine supplementation: a three-level meta-analysis of multidimensional outcomes from strength enhancement to body composition remodeling",
+        "authors": [
+          "Wang H",
+          "Wang H",
+          "Xin X",
+          "Yi Z"
+        ],
+        "journal": "Journal of the International Society of Sports Nutrition",
+        "pubDate": "2026 Dec 31",
+        "doi": "10.1080/15502783.2026.2718316",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42765482/",
+        "pubTypes": [
+          "Journal Article",
+          "Meta-Analysis",
+          "Systematic Review"
+        ]
+      },
+      "topicId": "recovery_protein_strength",
+      "topicNameZh": "运动后恢复、蛋白质合成与肌酸研究",
+      "grade": "tier1_consensus_or_meta",
+      "gradeLabelZh": "Tier 1 · 共识声明 / 系统综述 / Meta 分析（高优先人工复核）",
+      "reviewAction": "priority_human_review",
+      "detectedSignals": [
+        "运动后恢复 / 蛋白质与肌酸"
+      ],
+      "affectedBaseline": "postProteinGPerKg (0.30-0.40 g/kg, cap 45g), urgent glycogen resynthesis (1.0-1.2 g/kg/h), creatine 3-5 g/day"
+    },
+    {
+      "article": {
+        "pmid": "42323844",
+        "title": "Caffeine makes a splash: a systematic review and multilevel meta-analysis exploring the effects of caffeine intake on swimming performance",
+        "authors": [
+          "Wang Z",
+          "Qiu B",
+          "Bao J",
+          "Diao P"
+        ],
+        "journal": "Journal of the International Society of Sports Nutrition",
+        "pubDate": "2026 Dec 31",
+        "doi": "10.1080/15502783.2026.2692016",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42323844/",
+        "pubTypes": [
+          "Journal Article",
+          "Meta-Analysis",
+          "Systematic Review"
+        ]
+      },
+      "topicId": "intermittent_team_ergogenics",
+      "topicNameZh": "球类/间歇高强度补给与运动营养增补剂",
+      "grade": "tier1_consensus_or_meta",
+      "gradeLabelZh": "Tier 1 · 共识声明 / 系统综述 / Meta 分析（高优先人工复核）",
+      "reviewAction": "priority_human_review",
+      "detectedSignals": [
+        "运动增补剂 / 碳水漱口"
+      ],
+      "affectedBaseline": "Intermittent cap 60 g/h, short high-intensity carb sip/rinse (25 g/h), caffeine 3-6 mg/kg (cap 400 mg)"
+    },
+    {
+      "article": {
+        "pmid": "42599039",
+        "title": "The Interval Pattern, rather than High Intensity, Accounts for the Superior Effects of High-Intensity Interval Exercise on Glucose Tolerance",
+        "authors": [
+          "Mora-Rodriguez R",
+          "Moreno-Cabañas A",
+          "Alvarez-Jimenez L",
+          "Mora-Gonzalez D"
+        ],
+        "journal": "Medicine and science in sports and exercise",
+        "pubDate": "2026 Dec 1",
+        "doi": "10.1249/MSS.0000000000004104",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42599039/",
+        "pubTypes": [
+          "Journal Article",
+          "Randomized Controlled Trial"
+        ]
+      },
+      "topicId": "endurance_carbs_gut",
+      "topicNameZh": "耐力碳水氧化与肠胃训练（90-120 g/h 前沿）",
+      "grade": "tier2_rct_or_trial",
+      "gradeLabelZh": "Tier 2 · 随机对照 / 交叉试验（纳入循证观察列表）",
+      "reviewAction": "monitor_watchlist",
+      "detectedSignals": [
+        "碳水上限 / 双通道比例 / 肠胃训练"
+      ],
+      "affectedBaseline": "consensus-acsm-2016 gutCarbCap (60/75/90 g/h), modern-endurance-2024 (105 g/h), 8% isotonic cap"
+    },
+    {
+      "article": {
+        "pmid": "42601059",
+        "title": "The Effect of a Repetitive Feeding Challenge With Carbohydrate Versus Fat on Markers of Gastrointestinal Integrity and Systemic Outcomes in Response to Endurance Exercise",
+        "authors": [
+          "Martinez IG",
+          "Biesiekierski JR",
+          "Rauch CE",
+          "Costa RJS"
+        ],
+        "journal": "International journal of sport nutrition and exercise metabolism",
+        "pubDate": "2026 Nov 1",
+        "doi": "10.1123/ijsnem.2026-0043",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42601059/",
+        "pubTypes": [
+          "Journal Article",
+          "Randomized Controlled Trial"
+        ]
+      },
+      "topicId": "endurance_carbs_gut",
+      "topicNameZh": "耐力碳水氧化与肠胃训练（90-120 g/h 前沿）",
+      "grade": "tier2_rct_or_trial",
+      "gradeLabelZh": "Tier 2 · 随机对照 / 交叉试验（纳入循证观察列表）",
+      "reviewAction": "monitor_watchlist",
+      "detectedSignals": [
+        "综合运动营养参考"
+      ],
+      "affectedBaseline": "consensus-acsm-2016 gutCarbCap (60/75/90 g/h), modern-endurance-2024 (105 g/h), 8% isotonic cap"
+    },
+    {
+      "article": {
+        "pmid": "42672944",
+        "title": "Post-exercise rehydration: a randomized cross-over trial comparing a 100% fruit juice, a glucose-based sports drink, and water",
+        "authors": [
+          "Juett LA",
+          "van der Wolf-Ong J",
+          "Gyamfi PA",
+          "Ebrahim SD"
+        ],
+        "journal": "Journal of the International Society of Sports Nutrition",
+        "pubDate": "2026 Dec 30",
+        "doi": "10.1080/15502783.2026.2721140",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42672944/",
+        "pubTypes": [
+          "Journal Article",
+          "Randomized Controlled Trial",
+          "Comparative Study"
+        ]
+      },
+      "topicId": "hydration_sodium_heat",
+      "topicNameZh": "出汗率、汗钠补充与高温/低钠血症防线",
+      "grade": "tier2_rct_or_trial",
+      "gradeLabelZh": "Tier 2 · 随机对照 / 交叉试验（纳入循证观察列表）",
+      "reviewAction": "monitor_watchlist",
+      "detectedSignals": [
+        "碳水上限 / 双通道比例 / 肠胃训练",
+        "补水 / 汗钠 / 低钠血症阈值"
+      ],
+      "affectedBaseline": "70% sweat sodium replacement (200-1500 mg/h), HIGH_FLUID_WARN >= 800 ml/h, 125-150% post fluid recovery"
+    },
+    {
+      "article": {
+        "pmid": "42601056",
+        "title": "Comparing the Effects of Water, Sodium-Potassium, and Potassium-Rich Solutions on Fluid Balance and Thermal Strain Following Exercise in the Heat: A Randomized Triple-Blind Crossover Study",
+        "authors": [
+          "Killick JA",
+          "Jenkins EJ",
+          "Benson J",
+          "Macciochi J"
+        ],
+        "journal": "International journal of sport nutrition and exercise metabolism",
+        "pubDate": "2026 Nov 1",
+        "doi": "10.1123/ijsnem.2026-0016",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42601056/",
+        "pubTypes": [
+          "Journal Article",
+          "Randomized Controlled Trial",
+          "Comparative Study"
+        ]
+      },
+      "topicId": "hydration_sodium_heat",
+      "topicNameZh": "出汗率、汗钠补充与高温/低钠血症防线",
+      "grade": "tier2_rct_or_trial",
+      "gradeLabelZh": "Tier 2 · 随机对照 / 交叉试验（纳入循证观察列表）",
+      "reviewAction": "monitor_watchlist",
+      "detectedSignals": [
+        "补水 / 汗钠 / 低钠血症阈值",
+        "极端环境（高温/寒冷/高海拔）"
+      ],
+      "affectedBaseline": "70% sweat sodium replacement (200-1500 mg/h), HIGH_FLUID_WARN >= 800 ml/h, 125-150% post fluid recovery"
+    },
+    {
+      "article": {
+        "pmid": "43030228",
+        "title": "Novel Allulose- and Amino Acid-Containing Sugar-Free Electrolyte Beverage Improves Body Water Restoration in Ad Libitum Rehydration Following Exercise-Induced Dehydration",
+        "authors": [
+          "Rezaei S",
+          "Gopalakrishnan ST",
+          "Kooima P",
+          "Wasserbeck AE"
+        ],
+        "journal": "Nutrients",
+        "pubDate": "2026 Oct 30",
+        "doi": "10.3390/nu18213601",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/43030228/",
+        "pubTypes": [
+          "Journal Article",
+          "Randomized Controlled Trial"
+        ]
+      },
+      "topicId": "hydration_sodium_heat",
+      "topicNameZh": "出汗率、汗钠补充与高温/低钠血症防线",
+      "grade": "tier2_rct_or_trial",
+      "gradeLabelZh": "Tier 2 · 随机对照 / 交叉试验（纳入循证观察列表）",
+      "reviewAction": "monitor_watchlist",
+      "detectedSignals": [
+        "补水 / 汗钠 / 低钠血症阈值"
+      ],
+      "affectedBaseline": "70% sweat sodium replacement (200-1500 mg/h), HIGH_FLUID_WARN >= 800 ml/h, 125-150% post fluid recovery"
+    },
+    {
+      "article": {
+        "pmid": "42868132",
+        "title": "Load and breath-hold: impact of 7-day creatine monohydrate loading on breath-hold exercise performance - a double-blind randomized controlled trial",
+        "authors": [
+          "Kurmazovic N",
+          "Nomikos T",
+          "Adamakis M",
+          "Forbes SC"
+        ],
+        "journal": "Journal of the International Society of Sports Nutrition",
+        "pubDate": "2026 Dec 31",
+        "doi": "10.1080/15502783.2026.2732743",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42868132/",
+        "pubTypes": [
+          "Journal Article",
+          "Randomized Controlled Trial"
+        ]
+      },
+      "topicId": "recovery_protein_strength",
+      "topicNameZh": "运动后恢复、蛋白质合成与肌酸研究",
+      "grade": "tier2_rct_or_trial",
+      "gradeLabelZh": "Tier 2 · 随机对照 / 交叉试验（纳入循证观察列表）",
+      "reviewAction": "monitor_watchlist",
+      "detectedSignals": [
+        "运动后恢复 / 蛋白质与肌酸"
+      ],
+      "affectedBaseline": "postProteinGPerKg (0.30-0.40 g/kg, cap 45g), urgent glycogen resynthesis (1.0-1.2 g/kg/h), creatine 3-5 g/day"
+    },
+    {
+      "article": {
+        "pmid": "42730713",
+        "title": "Could creatine supplementation combined with physical rehabilitation accelerate return to play in athletes with patellar tendinopathy?",
+        "authors": [
+          "Sánchez-Gómez Á",
+          "Malaguti M",
+          "Sañudo B",
+          "López-Samanes Á"
+        ],
+        "journal": "Journal of the International Society of Sports Nutrition",
+        "pubDate": "2026 Dec 31",
+        "doi": "10.1080/15502783.2026.2718846",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42730713/",
+        "pubTypes": [
+          "Journal Article",
+          "Randomized Controlled Trial"
+        ]
+      },
+      "topicId": "recovery_protein_strength",
+      "topicNameZh": "运动后恢复、蛋白质合成与肌酸研究",
+      "grade": "tier2_rct_or_trial",
+      "gradeLabelZh": "Tier 2 · 随机对照 / 交叉试验（纳入循证观察列表）",
+      "reviewAction": "monitor_watchlist",
+      "detectedSignals": [
+        "运动后恢复 / 蛋白质与肌酸"
+      ],
+      "affectedBaseline": "postProteinGPerKg (0.30-0.40 g/kg, cap 45g), urgent glycogen resynthesis (1.0-1.2 g/kg/h), creatine 3-5 g/day"
+    },
+    {
+      "article": {
+        "pmid": "42460838",
+        "title": "Ketone monoester ingestion and cognitive and physical performance during exercise-heat stress",
+        "authors": [
+          "Lints BS",
+          "Romersi RF",
+          "Earl JN",
+          "Lombardi MG"
+        ],
+        "journal": "Journal of the International Society of Sports Nutrition",
+        "pubDate": "2026 Dec 31",
+        "doi": "10.1080/15502783.2026.2695136",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42460838/",
+        "pubTypes": [
+          "Journal Article",
+          "Randomized Controlled Trial"
+        ]
+      },
+      "topicId": "intermittent_team_ergogenics",
+      "topicNameZh": "球类/间歇高强度补给与运动营养增补剂",
+      "grade": "tier2_rct_or_trial",
+      "gradeLabelZh": "Tier 2 · 随机对照 / 交叉试验（纳入循证观察列表）",
+      "reviewAction": "monitor_watchlist",
+      "detectedSignals": [
+        "极端环境（高温/寒冷/高海拔）"
+      ],
+      "affectedBaseline": "Intermittent cap 60 g/h, short high-intensity carb sip/rinse (25 g/h), caffeine 3-6 mg/kg (cap 400 mg)"
+    },
+    {
+      "article": {
+        "pmid": "42932892",
+        "title": "Cold fluid ingestion does not enhance exogenous carbohydrate oxidation during prolonged endurance exercise in the heat",
+        "authors": [
+          "Mougin L",
+          "Will B",
+          "Bongers CCWG",
+          "James LJ"
+        ],
+        "journal": "Journal of applied physiology (Bethesda, Md. : 1985)",
+        "pubDate": "2026 Nov 1",
+        "doi": "10.1152/japplphysiol.00617.2026",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42932892/",
+        "pubTypes": [
+          "Journal Article"
+        ]
+      },
+      "topicId": "endurance_carbs_gut",
+      "topicNameZh": "耐力碳水氧化与肠胃训练（90-120 g/h 前沿）",
+      "grade": "tier3_emerging_or_observational",
+      "gradeLabelZh": "Tier 3 · 前沿初探 / 观察性（仅供观察，禁改公式）",
+      "reviewAction": "reference_only",
+      "detectedSignals": [
+        "极端环境（高温/寒冷/高海拔）"
+      ],
+      "affectedBaseline": "consensus-acsm-2016 gutCarbCap (60/75/90 g/h), modern-endurance-2024 (105 g/h), 8% isotonic cap"
+    },
+    {
+      "article": {
+        "pmid": "42932890",
+        "title": "Accelerating endogenous carbohydrate oxidation impairs durability of the moderate-to-heavy intensity transition",
+        "authors": [
+          "Maunder E",
+          "Hofmeyr S",
+          "Rothschild JA",
+          "Bate IS"
+        ],
+        "journal": "Journal of applied physiology (Bethesda, Md. : 1985)",
+        "pubDate": "2026 Oct 9",
+        "doi": "10.1152/japplphysiol.90100.2026",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42932890/",
+        "pubTypes": [
+          "Journal Article"
+        ]
+      },
+      "topicId": "endurance_carbs_gut",
+      "topicNameZh": "耐力碳水氧化与肠胃训练（90-120 g/h 前沿）",
+      "grade": "tier3_emerging_or_observational",
+      "gradeLabelZh": "Tier 3 · 前沿初探 / 观察性（仅供观察，禁改公式）",
+      "reviewAction": "reference_only",
+      "detectedSignals": [
+        "综合运动营养参考"
+      ],
+      "affectedBaseline": "consensus-acsm-2016 gutCarbCap (60/75/90 g/h), modern-endurance-2024 (105 g/h), 8% isotonic cap"
+    },
+    {
+      "article": {
+        "pmid": "42530633",
+        "title": "Delaying task failure in high-intensity exercise: a Pi-afferent-effort framework for targeted sports nutrition",
+        "authors": [
+          "Stout JR",
+          "Housh TJ",
+          "Bergstrom HC"
+        ],
+        "journal": "Journal of the International Society of Sports Nutrition",
+        "pubDate": "2026 Dec 31",
+        "doi": "10.1080/15502783.2026.2711031",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42530633/",
+        "pubTypes": [
+          "Journal Article",
+          "Review"
+        ]
+      },
+      "topicId": "intermittent_team_ergogenics",
+      "topicNameZh": "球类/间歇高强度补给与运动营养增补剂",
+      "grade": "tier3_emerging_or_observational",
+      "gradeLabelZh": "Tier 3 · 前沿初探 / 观察性（仅供观察，禁改公式）",
+      "reviewAction": "reference_only",
+      "detectedSignals": [
+        "综合运动营养参考"
+      ],
+      "affectedBaseline": "Intermittent cap 60 g/h, short high-intensity carb sip/rinse (25 g/h), caffeine 3-6 mg/kg (cap 400 mg)"
+    },
+    {
+      "article": {
+        "pmid": "42338317",
+        "title": "Dietary interventions interact with the perception of effort and enhance endurance performance: a brief narrative review",
+        "authors": [
+          "Strasser B",
+          "Burtscher J",
+          "Álvarez-Herms J",
+          "Kopp M"
+        ],
+        "journal": "Journal of the International Society of Sports Nutrition",
+        "pubDate": "2026 Dec 31",
+        "doi": "10.1080/15502783.2026.2692003",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42338317/",
+        "pubTypes": [
+          "Journal Article",
+          "Review"
+        ]
+      },
+      "topicId": "intermittent_team_ergogenics",
+      "topicNameZh": "球类/间歇高强度补给与运动营养增补剂",
+      "grade": "tier3_emerging_or_observational",
+      "gradeLabelZh": "Tier 3 · 前沿初探 / 观察性（仅供观察，禁改公式）",
+      "reviewAction": "reference_only",
+      "detectedSignals": [
+        "综合运动营养参考"
+      ],
+      "affectedBaseline": "Intermittent cap 60 g/h, short high-intensity carb sip/rinse (25 g/h), caffeine 3-6 mg/kg (cap 400 mg)"
+    },
+    {
+      "article": {
+        "pmid": "42943007",
+        "title": "Ketones and Sleep: A Narrative Review of Mechanisms, Preclinical Models, and Human Evidence",
+        "authors": [
+          "Jensen JC",
+          "Leavitt PC",
+          "Nehs CJ"
+        ],
+        "journal": "Nutrients",
+        "pubDate": "2026 Oct 20",
+        "doi": "10.3390/nu18203437",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42943007/",
+        "pubTypes": [
+          "Journal Article",
+          "Review"
+        ]
+      },
+      "topicId": "altitude_cold_ultra",
+      "topicNameZh": "高海拔、寒冷环境与超长耐力/户外代谢",
+      "grade": "tier3_emerging_or_observational",
+      "gradeLabelZh": "Tier 3 · 前沿初探 / 观察性（仅供观察，禁改公式）",
+      "reviewAction": "reference_only",
+      "detectedSignals": [
+        "综合运动营养参考"
+      ],
+      "affectedBaseline": "Altitude carb boost >2000m (+10-20%), >4000m GI cap 60 g/h, Minetti slope energy cost"
+    },
+    {
+      "article": {
+        "pmid": "42788308",
+        "title": "Total energy expenditure and water turnover during a 322 km mountain ultramarathon",
+        "authors": [
+          "Rosales AM",
+          "Slivka DR",
+          "Schoeller DA",
+          "Shriver TC"
+        ],
+        "journal": "Journal of applied physiology (Bethesda, Md. : 1985)",
+        "pubDate": "2026 Oct 1",
+        "doi": "10.1152/japplphysiol.00677.2026",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42788308/",
+        "pubTypes": [
+          "Journal Article"
+        ]
+      },
+      "topicId": "altitude_cold_ultra",
+      "topicNameZh": "高海拔、寒冷环境与超长耐力/户外代谢",
+      "grade": "tier3_emerging_or_observational",
+      "gradeLabelZh": "Tier 3 · 前沿初探 / 观察性（仅供观察，禁改公式）",
+      "reviewAction": "reference_only",
+      "detectedSignals": [
+        "综合运动营养参考"
+      ],
+      "affectedBaseline": "Altitude carb boost >2000m (+10-20%), >4000m GI cap 60 g/h, Minetti slope energy cost"
+    },
+    {
+      "article": {
+        "pmid": "42797057",
+        "title": "Adipose Tissue Expandability as a Link Between Nutrition and Obesity-Related Metabolic Risk: Insights from Bariatric Surgery",
+        "authors": [
+          "Jiménez-Flores E",
+          "Reytor-González C",
+          "Jima Gavilanes D",
+          "Rossetti G"
+        ],
+        "journal": "Nutrients",
+        "pubDate": "2026 Sep 20",
+        "doi": "10.3390/nu18183075",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42797057/",
+        "pubTypes": [
+          "Journal Article",
+          "Review"
+        ]
+      },
+      "topicId": "altitude_cold_ultra",
+      "topicNameZh": "高海拔、寒冷环境与超长耐力/户外代谢",
+      "grade": "tier3_emerging_or_observational",
+      "gradeLabelZh": "Tier 3 · 前沿初探 / 观察性（仅供观察，禁改公式）",
+      "reviewAction": "reference_only",
+      "detectedSignals": [
+        "综合运动营养参考"
+      ],
+      "affectedBaseline": "Altitude carb boost >2000m (+10-20%), >4000m GI cap 60 g/h, Minetti slope energy cost"
+    },
+    {
+      "article": {
+        "pmid": "42796999",
+        "title": "Tibetan Butter Tea Consumption and Cognitive Performance Among Tibetan Adolescents at High Altitude",
+        "authors": [
+          "Deng L",
+          "Fang Y",
+          "Pingcuo P",
+          "Cirenyangzong C"
+        ],
+        "journal": "Nutrients",
+        "pubDate": "2026 Sep 15",
+        "doi": "10.3390/nu18183017",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42796999/",
+        "pubTypes": [
+          "Journal Article"
+        ]
+      },
+      "topicId": "altitude_cold_ultra",
+      "topicNameZh": "高海拔、寒冷环境与超长耐力/户外代谢",
+      "grade": "tier3_emerging_or_observational",
+      "gradeLabelZh": "Tier 3 · 前沿初探 / 观察性（仅供观察，禁改公式）",
+      "reviewAction": "reference_only",
+      "detectedSignals": [
+        "极端环境（高温/寒冷/高海拔）"
+      ],
+      "affectedBaseline": "Altitude carb boost >2000m (+10-20%), >4000m GI cap 60 g/h, Minetti slope energy cost"
+    }
+  ]
+}

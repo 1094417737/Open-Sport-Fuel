@@ -1,0 +1,68 @@
+{
+  "name": "@open-sport-fuel/core",
+  "version": "0.4.0",
+  "description": "Evidence-bounded sports fueling calculation kernel, safety gatekeeper, manifest verifier, GPX planner, multi-day state engine, and experimental BMS simulation.",
+  "license": "MIT",
+  "author": "1094417737 <hasu-trail@foxmail.com>",
+  "homepage": "https://github.com/1094417737/Open-Sport-Fuel#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/1094417737/Open-Sport-Fuel.git",
+    "directory": "packages/core"
+  },
+  "bugs": {
+    "url": "https://github.com/1094417737/Open-Sport-Fuel/issues",
+    "email": "hasu-trail@foxmail.com"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./sim": {
+      "types": "./dist/sim/index.d.ts",
+      "import": "./dist/sim/index.js"
+    },
+    "./i18n": {
+      "types": "./dist/i18n/index.d.ts",
+      "import": "./dist/i18n/index.js"
+    }
+  },
+  "typesVersions": {
+    "*": {
+      "sim": ["./dist/sim/index.d.ts"],
+      "i18n": ["./dist/i18n/index.d.ts"]
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "sports-nutrition",
+    "hydration",
+    "endurance",
+    "running",
+    "cycling",
+    "triathlon",
+    "glycogen",
+    "sdk",
+    "typescript"
+  ],
+  "scripts": {
+    "build": "node -e \"fs.rmSync('dist',{recursive:true,force:true});fs.rmSync('tsconfig.tsbuildinfo',{force:true})\" && tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "zod": "^3.24.2"
+  }
+}

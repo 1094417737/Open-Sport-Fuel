@@ -1,0 +1,1076 @@
+{
+  "specVersion": "0.4.0",
+  "generatedAt": "2026-11-24T09:28:53.795Z",
+  "scopeGovernance": {
+    "policy": "bounded_evidence_x_wearable_intersection",
+    "medicalExclusionPolicy": "Chronic medical conditions (diabetes_t1, diabetes_t2, ckd, hypertension, ed_history) and pregnancy strictly short-circuit to not_applicable_medical_referral with zero quantitative dosing.",
+    "tier1ConsensusSports": [
+      "road_running",
+      "trail_running",
+      "cycling",
+      "swimming",
+      "triathlon",
+      "team_intermittent",
+      "racket_sports",
+      "strength_hypertrophy",
+      "combat_sports"
+    ],
+    "tier2AppliedCoreSports": [
+      "hiking",
+      "rowing",
+      "general_walking_fitness"
+    ],
+    "tier3FallbackBehavior": "Unrecognized sports resolve honestly to tier3_generic_met with OUT_OF_SCOPE_GENERIC_MET_FALLBACK warning; tenants may inject custom sports via immutable createFuelEngine({ sports })."
+  },
+  "archetypes": [
+    {
+      "id": "continuous_endurance",
+      "nameEn": "Continuous Endurance",
+      "nameZh": "持续耐力型",
+      "descriptionEn": "Sustained aerobic exercise (>45 min) where muscle/liver glycogen depletion and sweat loss drive performance.",
+      "descriptionZh": "持续有氧耐力运动（>45 分钟），核心瓶颈为糖原消耗与出汗电解质流失。",
+      "intraCarbThresholdMinutes": 60,
+      "defaultIntraMode": "structured_endurance",
+      "postProteinGPerKg": 0.3
+    },
+    {
+      "id": "intermittent_high_intensity",
+      "nameEn": "Intermittent High-Intensity",
+      "nameZh": "间歇高强度型",
+      "descriptionEn": "Team, racket, hybrid, and combat sports fueled during structured breaks (halftime, changeovers, rounds).",
+      "descriptionZh": "对抗球类、拍类、格斗与混合高强度间歇运动，依托中场/换边/局间窗口完成补给或漱口。",
+      "intraCarbThresholdMinutes": 45,
+      "defaultIntraMode": "carb_rinse_or_sip",
+      "postProteinGPerKg": 0.35
+    },
+    {
+      "id": "strength_hypertrophy",
+      "nameEn": "Strength & Conditioning",
+      "nameZh": "力量增肌与综合体能型",
+      "descriptionEn": "Resistance training, Olympic lifting, and gym conditioning. Protein synthesis, leucine threshold & hydration lead.",
+      "descriptionZh": "抗阻、举重与健身房力量训练，重点为蛋白合成刺激、水合与可选肌酸/胶原康复。",
+      "intraCarbThresholdMinutes": 75,
+      "defaultIntraMode": "water_only",
+      "postProteinGPerKg": 0.4
+    },
+    {
+      "id": "ultra_outdoor",
+      "nameEn": "Ultra-Endurance & Multi-Stage Outdoor",
+      "nameZh": "超长距离与多段户外耐力型",
+      "descriptionEn": "Multi-hour trail running, triathlon, and mountain trekking where slope, load, GI tolerance, and staged transitions dominate.",
+      "descriptionZh": "多小时越野、铁人三项与山地徒步，核心挑战为坡度/负重、分段换项与肠胃耐受。",
+      "intraCarbThresholdMinutes": 60,
+      "defaultIntraMode": "solid_mixed_ultra",
+      "postProteinGPerKg": 0.35
+    },
+    {
+      "id": "general_met_fallback",
+      "nameEn": "General Low-Intensity / Out-of-Scope MET Fallback",
+      "nameZh": "日常低强度 / 通用 MET 兜底型",
+      "descriptionEn": "Walking, mind-body, or out-of-scope niche activities using conservative 2024 Compendium MET & basic hydration without endurance carb loading.",
+      "descriptionZh": "日常快走、身心拉伸或超出核心循证范围的冷门运动，采用保守 MET 与基础水合，严禁套用耐力高碳负荷。",
+      "intraCarbThresholdMinutes": 90,
+      "defaultIntraMode": "water_only",
+      "postProteinGPerKg": 0.25
+    }
+  ],
+  "sports": [
+    {
+      "id": "road_running",
+      "nameEn": "Road Running / Marathon",
+      "nameZh": "路跑 / 马拉松",
+      "supportTier": "tier1_consensus",
+      "consensusCitationIds": [
+        "WORLD_ATHLETICS_2019",
+        "ACSM_2016",
+        "MINETTI_2002"
+      ],
+      "archetype": "continuous_endurance",
+      "locomotion": "foot",
+      "windowModel": "continuous",
+      "defaultPacing": "steady",
+      "defaultMet": 9.8,
+      "compendiumCode": "12050",
+      "sweatFactor": 1,
+      "isRunningImpact": true,
+      "traits": [
+        "high_impact_eimd"
+      ],
+      "aliases": [
+        "running",
+        "run",
+        "road_run",
+        "marathon",
+        "half_marathon",
+        "jogging",
+        "treadmill",
+        "treadmill_running",
+        "track_running",
+        "跑步",
+        "路跑",
+        "马拉松",
+        "半马",
+        "慢跑",
+        "跑步机"
+      ]
+    },
+    {
+      "id": "trail_running",
+      "nameEn": "Trail Running / Ultramarathon",
+      "nameZh": "越野跑 / 超马",
+      "supportTier": "tier1_consensus",
+      "consensusCitationIds": [
+        "WORLD_ATHLETICS_2019",
+        "TILLER_2019_ULTRA",
+        "MINETTI_2002",
+        "PANDOLF_1977"
+      ],
+      "archetype": "ultra_outdoor",
+      "locomotion": "foot",
+      "windowModel": "continuous",
+      "defaultPacing": "steady",
+      "defaultMet": 10,
+      "compendiumCode": "12050",
+      "sweatFactor": 1.05,
+      "isRunningImpact": true,
+      "traits": [
+        "high_impact_eimd"
+      ],
+      "aliases": [
+        "trail_run",
+        "ultra_running",
+        "ultra_trail",
+        "mountain_running",
+        "越野",
+        "越野跑",
+        "百公里",
+        "超级马拉松"
+      ]
+    },
+    {
+      "id": "cycling",
+      "nameEn": "Cycling (Road & Indoor)",
+      "nameZh": "骑行（公路车 / 室内骑行台）",
+      "supportTier": "tier1_consensus",
+      "consensusCitationIds": [
+        "UCI_2026_CYCLING",
+        "MARTIN_1998_CYCLING",
+        "BLOCKEN_2018"
+      ],
+      "archetype": "continuous_endurance",
+      "locomotion": "wheeled",
+      "windowModel": "continuous",
+      "defaultPacing": "steady",
+      "defaultMet": 8.5,
+      "compendiumCode": "01040",
+      "sweatFactor": 0.9,
+      "isRunningImpact": false,
+      "aliases": [
+        "bike",
+        "biking",
+        "road_cycling",
+        "indoor_cycling",
+        "spinning",
+        "ride",
+        "骑行",
+        "公路车",
+        "骑行台",
+        "动感单车"
+      ]
+    },
+    {
+      "id": "swimming",
+      "nameEn": "Swimming (Pool & Open Water)",
+      "nameZh": "游泳（泳池 / 公开水域）",
+      "supportTier": "tier1_consensus",
+      "consensusCitationIds": [
+        "FINA_2014"
+      ],
+      "archetype": "continuous_endurance",
+      "locomotion": "aquatic",
+      "windowModel": "windowed",
+      "defaultPacing": "pool_sets",
+      "defaultMet": 8.3,
+      "compendiumCode": "18240",
+      "sweatFactor": 0.55,
+      "isRunningImpact": false,
+      "traits": [
+        "hypotonic_prone",
+        "no_soft_flask_or_gel"
+      ],
+      "maxIntraConcentrationPct": 6,
+      "aliases": [
+        "swim",
+        "pool_swimming",
+        "open_water_swimming",
+        "lap_swimming",
+        "游泳",
+        "公开水域游泳"
+      ]
+    },
+    {
+      "id": "triathlon",
+      "nameEn": "Triathlon",
+      "nameZh": "铁人三项",
+      "supportTier": "tier1_consensus",
+      "consensusCitationIds": [
+        "JEUKENDRUP_2011_TRI",
+        "UCI_2026_CYCLING",
+        "FINA_2014"
+      ],
+      "archetype": "ultra_outdoor",
+      "locomotion": "multi_stage",
+      "windowModel": "staged",
+      "defaultPacing": "triathlon_staged",
+      "defaultMet": 9.5,
+      "compendiumCode": "12150",
+      "sweatFactor": 1,
+      "isRunningImpact": false,
+      "traits": [
+        "high_impact_eimd"
+      ],
+      "aliases": [
+        "tri",
+        "ironman",
+        "70.3",
+        "olympic_triathlon",
+        "铁三",
+        "铁人三项"
+      ]
+    },
+    {
+      "id": "team_intermittent",
+      "nameEn": "Team Field & Court Sports (Soccer / Basketball / Rugby)",
+      "nameZh": "同场对抗球类（足球 / 篮球 / 橄榄球）",
+      "supportTier": "tier1_consensus",
+      "consensusCitationIds": [
+        "UEFA_2021"
+      ],
+      "archetype": "intermittent_high_intensity",
+      "locomotion": "court_field",
+      "windowModel": "windowed",
+      "defaultPacing": "match_halves",
+      "defaultMet": 8,
+      "compendiumCode": "15610",
+      "sweatFactor": 1,
+      "isRunningImpact": true,
+      "traits": [
+        "high_impact_eimd",
+        "no_soft_flask_or_gel"
+      ],
+      "aliases": [
+        "soccer",
+        "football",
+        "basketball",
+        "rugby",
+        "hockey",
+        "volleyball",
+        "futsal",
+        "足球",
+        "篮球",
+        "橄榄球",
+        "冰球",
+        "排球"
+      ]
+    },
+    {
+      "id": "racket_sports",
+      "nameEn": "Racket Sports (Tennis / Badminton / Padel / Pickleball)",
+      "nameZh": "隔网拍类运动（网球 / 羽毛球 / 板式网球 / 匹克球）",
+      "supportTier": "tier1_consensus",
+      "consensusCitationIds": [
+        "ITF_WTA_ATP_2025"
+      ],
+      "archetype": "intermittent_high_intensity",
+      "locomotion": "court_field",
+      "windowModel": "windowed",
+      "defaultPacing": "match_quarters",
+      "defaultMet": 7.5,
+      "compendiumCode": "15675",
+      "sweatFactor": 0.95,
+      "isRunningImpact": true,
+      "traits": [
+        "high_impact_eimd",
+        "no_soft_flask_or_gel"
+      ],
+      "aliases": [
+        "tennis",
+        "badminton",
+        "padel",
+        "pickleball",
+        "squash",
+        "table_tennis",
+        "racquetball",
+        "网球",
+        "羽毛球",
+        "板式网球",
+        "匹克球",
+        "壁球",
+        "乒乓球"
+      ]
+    },
+    {
+      "id": "strength_hypertrophy",
+      "nameEn": "Strength & Conditioning (Gym / Weightlifting / CrossFit)",
+      "nameZh": "力量增肌与体能（健身房 / 举重 / CrossFit）",
+      "supportTier": "tier1_consensus",
+      "consensusCitationIds": [
+        "ISSN_PROTEIN_2017",
+        "ISSN_CREATINE_2017",
+        "ISSN_TIMING_2017"
+      ],
+      "archetype": "strength_hypertrophy",
+      "locomotion": "gym",
+      "windowModel": "windowed",
+      "defaultPacing": "strength_sets",
+      "defaultMet": 6,
+      "compendiumCode": "02050",
+      "sweatFactor": 0.7,
+      "isRunningImpact": false,
+      "defaultIsIndoor": true,
+      "traits": [
+        "high_impact_eimd",
+        "no_soft_flask_or_gel"
+      ],
+      "aliases": [
+        "strength_training",
+        "strength",
+        "gym",
+        "weightlifting",
+        "powerlifting",
+        "bodybuilding",
+        "resistance_training",
+        "crossfit",
+        "hiit",
+        "hyrox",
+        "functional_fitness",
+        "calisthenics",
+        "力量训练",
+        "撸铁",
+        "健身",
+        "健身房",
+        "举重"
+      ]
+    },
+    {
+      "id": "combat_sports",
+      "nameEn": "Combat Sports (Boxing / MMA / Wrestling / BJJ)",
+      "nameZh": "格斗对抗（拳击 / 综合格斗 / 摔跤 / 柔术）",
+      "supportTier": "tier1_consensus",
+      "consensusCitationIds": [
+        "REALE_2017_COMBAT",
+        "CARTER_2004_RINSE"
+      ],
+      "archetype": "intermittent_high_intensity",
+      "locomotion": "ring_mat",
+      "windowModel": "windowed",
+      "defaultPacing": "combat_rounds",
+      "defaultMet": 9,
+      "compendiumCode": "15100",
+      "sweatFactor": 1.15,
+      "isRunningImpact": false,
+      "traits": [
+        "high_impact_eimd",
+        "no_soft_flask_or_gel"
+      ],
+      "aliases": [
+        "boxing",
+        "mma",
+        "kickboxing",
+        "muay_thai",
+        "wrestling",
+        "bjj",
+        "judo",
+        "taekwondo",
+        "karate",
+        "拳击",
+        "综合格斗",
+        "泰拳",
+        "摔跤",
+        "柔术",
+        "柔道",
+        "散打",
+        "搏击"
+      ]
+    },
+    {
+      "id": "hiking",
+      "nameEn": "Hiking / Trekking / Mountaineering",
+      "nameZh": "徒步 / 登山 / 重装穿越",
+      "supportTier": "tier2_applied",
+      "consensusCitationIds": [
+        "PANDOLF_1977",
+        "MINETTI_2002",
+        "CASTELLANI_2006_COLD"
+      ],
+      "archetype": "ultra_outdoor",
+      "locomotion": "foot",
+      "windowModel": "continuous",
+      "defaultPacing": "steady",
+      "defaultMet": 6,
+      "compendiumCode": "17080",
+      "sweatFactor": 0.85,
+      "isRunningImpact": false,
+      "aliases": [
+        "hike",
+        "trekking",
+        "mountaineering",
+        "backpacking",
+        "徒步",
+        "登山",
+        "重装徒步"
+      ]
+    },
+    {
+      "id": "rowing",
+      "nameEn": "Rowing / Indoor Erg / Paddling",
+      "nameZh": "赛艇 / 划船机 / 皮划艇",
+      "supportTier": "tier2_applied",
+      "consensusCitationIds": [
+        "ACSM_2016"
+      ],
+      "archetype": "continuous_endurance",
+      "locomotion": "aquatic",
+      "windowModel": "continuous",
+      "defaultPacing": "steady",
+      "defaultMet": 8.5,
+      "compendiumCode": "18150",
+      "sweatFactor": 0.9,
+      "isRunningImpact": false,
+      "aliases": [
+        "row",
+        "indoor_rowing",
+        "erg",
+        "kayaking",
+        "canoeing",
+        "划船",
+        "划船机",
+        "赛艇",
+        "皮划艇"
+      ]
+    },
+    {
+      "id": "general_walking_fitness",
+      "nameEn": "Walking / Yoga / Pilates / General Low-Intensity",
+      "nameZh": "健走 / 瑜伽 / 普拉提 / 日常低强度健身",
+      "supportTier": "tier2_applied",
+      "consensusCitationIds": [
+        "COMPENDIUM_2024",
+        "SAWKA_2007"
+      ],
+      "archetype": "general_met_fallback",
+      "locomotion": "low_met",
+      "windowModel": "continuous",
+      "defaultPacing": "steady",
+      "defaultMet": 4.5,
+      "compendiumCode": "17190",
+      "sweatFactor": 0.85,
+      "isRunningImpact": false,
+      "traits": [
+        "no_soft_flask_or_gel"
+      ],
+      "aliases": [
+        "walking",
+        "walk",
+        "brisk_walking",
+        "yoga",
+        "pilates",
+        "stretching",
+        "mobility",
+        "elliptical",
+        "散步",
+        "快走",
+        "健走",
+        "瑜伽",
+        "普拉提",
+        "拉伸"
+      ]
+    }
+  ],
+  "protocols": [
+    {
+      "id": "consensus-acsm-2016",
+      "name": "ACSM / Jeukendrup Consensus (Default)",
+      "description": "Battle-tested general consensus protocol (60-90 g/h carb ceiling, 8% isotonic cap, conservative fluid ceiling). Safe default for amateur to advanced athletes.",
+      "tier": "consensus",
+      "gutCarbCapGPerHour": {
+        "Low": 60,
+        "Moderate": 75,
+        "Well": 90
+      },
+      "maxFluidMlPerHour": 1000,
+      "maxIsotonicConcentration": 0.08,
+      "defaultPostFluidReplacementFactor": 1.25,
+      "citations": [
+        "ACSM_2016",
+        "JEUKENDRUP_2014",
+        "SAWKA_2007",
+        "MAUGHAN_2012"
+      ]
+    },
+    {
+      "id": "modern-endurance-2024",
+      "name": "Modern High-Carb Endurance (2024)",
+      "description": "Reflects modern dual-transport 1:0.8 fueling practice (up to 105 g/h for well-trained GI athletes in long endurance races).",
+      "tier": "clinical_guideline",
+      "gutCarbCapGPerHour": {
+        "Low": 60,
+        "Moderate": 80,
+        "Well": 105
+      },
+      "maxFluidMlPerHour": 1000,
+      "maxIsotonicConcentration": 0.09,
+      "defaultPostFluidReplacementFactor": 1.35,
+      "citations": [
+        "ACSM_2016",
+        "PODLOGAR_2022",
+        "SAWKA_2007",
+        "MAUGHAN_2012"
+      ]
+    },
+    {
+      "id": "experimental-elite-2026",
+      "name": "Experimental Elite High-Oxidation (Opt-in)",
+      "description": "Experimental elite protocol supporting up to 120 g/h for extensively gut-trained endurance athletes. Requires explicit opt-in and prior GI validation.",
+      "tier": "emerging",
+      "gutCarbCapGPerHour": {
+        "Low": 60,
+        "Moderate": 85,
+        "Well": 120
+      },
+      "maxFluidMlPerHour": 1100,
+      "maxIsotonicConcentration": 0.1,
+      "defaultPostFluidReplacementFactor": 1.5,
+      "citations": [
+        "PODLOGAR_2022",
+        "JEUKENDRUP_2014",
+        "SAWKA_2007"
+      ]
+    }
+  ],
+  "citations": [
+    {
+      "id": "ACSM_2016",
+      "authors": "Thomas DT, Erdman KA, Burke LM",
+      "year": 2016,
+      "title": "American College of Sports Medicine Joint Position Statement. Nutrition and Athletic Performance",
+      "journal": "Med Sci Sports Exerc. 48(3):543-568",
+      "doi": "10.1249/MSS.0000000000000852",
+      "tier": "consensus"
+    },
+    {
+      "id": "JEUKENDRUP_2014",
+      "authors": "Jeukendrup AE",
+      "year": 2014,
+      "title": "A Step Towards Personalized Sports Nutrition: Carbohydrate Intake During Exercise",
+      "journal": "Sports Med. 44(Suppl 1):S25-S33",
+      "doi": "10.1007/s40279-014-0148-z",
+      "tier": "consensus"
+    },
+    {
+      "id": "PODLOGAR_2022",
+      "authors": "Podlogar T, Wallis GA",
+      "year": 2022,
+      "title": "New Horizons in Carbohydrate Research and Application for Endurance Athletes",
+      "journal": "Sports Med. 52(Suppl 1):5-23",
+      "doi": "10.1007/s40279-022-01757-1",
+      "tier": "emerging"
+    },
+    {
+      "id": "SAWKA_2007",
+      "authors": "Sawka MN, Burke LM, Eichner ER, et al.",
+      "year": 2007,
+      "title": "ACSM Position Stand: Exercise and Fluid Replacement",
+      "journal": "Med Sci Sports Exerc. 39(2):377-390",
+      "doi": "10.1249/mss.0b013e31802ca597",
+      "tier": "consensus"
+    },
+    {
+      "id": "MAUGHAN_2012",
+      "authors": "Maughan RJ, Shirreffs SM",
+      "year": 2012,
+      "title": "Nutrition for sports performance: issues and opportunities",
+      "journal": "Proc Nutr Soc. 71(1):112-119",
+      "doi": "10.1017/S0029665111003211",
+      "tier": "clinical_guideline"
+    },
+    {
+      "id": "SHIRREFFS_MAUGHAN_1998",
+      "authors": "Shirreffs SM, Maughan RJ",
+      "year": 1998,
+      "title": "Volume repletion after exercise-induced volume depletion in humans: replacement of water and sodium losses",
+      "journal": "Am J Physiol. 274(5):F868-F875",
+      "doi": "10.1152/ajprenal.1998.274.5.F868",
+      "tier": "consensus"
+    },
+    {
+      "id": "BAKER_2017_SWEAT",
+      "authors": "Baker LB",
+      "year": 2017,
+      "title": "Sweating Rate and Sweat Sodium Concentration in Athletes: A Review of Methodology and Intra/Interindividual Variability",
+      "journal": "Sports Med. 47(Suppl 1):111-128",
+      "doi": "10.1007/s40279-017-0691-5",
+      "tier": "consensus"
+    },
+    {
+      "id": "ROMIJN_1993",
+      "authors": "Romijn JA, Coyle EF, Sidossis LS, et al.",
+      "year": 1993,
+      "title": "Regulation of endogenous fat and carbohydrate metabolism in relation to exercise intensity and duration",
+      "journal": "Am J Physiol. 265:E380-E391",
+      "doi": "10.1152/ajpendo.1993.265.3.E380",
+      "tier": "consensus"
+    },
+    {
+      "id": "BROOKS_MERCIER_1994",
+      "authors": "Brooks GA, Mercier J",
+      "year": 1994,
+      "title": "Balance of carbohydrate and lipid utilization during exercise: the crossover concept",
+      "journal": "J Appl Physiol. 76(6):2253-2261",
+      "doi": "10.1152/jappl.1994.76.6.2253",
+      "tier": "consensus"
+    },
+    {
+      "id": "SWAIN_1994",
+      "authors": "Swain DP, Abernathy KS, Smith CS, Lee SJ, Bunn SA",
+      "year": 1994,
+      "title": "Target heart rates for the development of cardiorespiratory fitness",
+      "journal": "Med Sci Sports Exerc. 26(1):112-116",
+      "doi": "10.1249/00005768-199401000-00019",
+      "tier": "consensus"
+    },
+    {
+      "id": "MINETTI_2002",
+      "authors": "Minetti AE, Moia C, Roi GS, et al.",
+      "year": 2002,
+      "title": "Energy cost of walking and running at extreme uphill and downhill slopes",
+      "journal": "J Appl Physiol. 93(3):1039-1046",
+      "doi": "10.1152/japplphysiol.01177.2001",
+      "tier": "consensus"
+    },
+    {
+      "id": "MARTIN_1998_CYCLING",
+      "authors": "Martin JC, Milliken DL, Cobb JE, McFadden KL, Coggan AR",
+      "year": 1998,
+      "title": "Validation of a mathematical model for road cycling power",
+      "journal": "J Appl Biomech. 14(3):276-291",
+      "doi": "10.1123/jab.14.3.276",
+      "tier": "consensus"
+    },
+    {
+      "id": "BLOCKEN_2018",
+      "authors": "Blocken B, Toparlar Y, van Druenen T, Andrianne T",
+      "year": 2018,
+      "title": "Aerodynamic drag in cycling team time trials",
+      "journal": "J Wind Eng Ind Aerodyn. 182:128-145",
+      "doi": "10.1016/j.jweia.2018.09.015",
+      "tier": "clinical_guideline"
+    },
+    {
+      "id": "CRAMER_JAY_2016_THERMAL",
+      "authors": "Cramer MN, Jay O",
+      "year": 2016,
+      "title": "Biophysical aspects of human thermoregulation during heat stress",
+      "journal": "Auton Neurosci. 196:3-13",
+      "doi": "10.1016/j.autneu.2016.03.001",
+      "tier": "consensus"
+    },
+    {
+      "id": "VECELLIO_2022_WETBULB",
+      "authors": "Vecellio DJ, Wolf ST, Cottle RM, Kenney WL",
+      "year": 2022,
+      "title": "Evaluating the 35°C wet-bulb temperature adaptability threshold for young, healthy subjects (PSU HEAT Project)",
+      "journal": "J Appl Physiol. 132(2):340-345",
+      "doi": "10.1152/japplphysiol.00738.2021",
+      "tier": "consensus"
+    },
+    {
+      "id": "PARTON_LOGAN_1981",
+      "authors": "Parton WJ, Logan JA",
+      "year": 1981,
+      "title": "A model for diurnal variation in soil and air temperature",
+      "journal": "Agric Meteorol. 23:205-216",
+      "doi": "10.1016/0002-1571(81)90105-9",
+      "tier": "clinical_guideline"
+    },
+    {
+      "id": "WEHRLIN_HALLEN_2006",
+      "authors": "Wehrlin JP, Hallén J",
+      "year": 2006,
+      "title": "Linear decrease in VO2max and performance with increasing altitude in endurance athletes",
+      "journal": "Eur J Appl Physiol. 96(4):404-412",
+      "doi": "10.1007/s00421-005-0081-9",
+      "tier": "consensus"
+    },
+    {
+      "id": "CASTELLANI_2006_COLD",
+      "authors": "Castellani JW, Young AJ, Ducharme MB, et al.",
+      "year": 2006,
+      "title": "ACSM Position Stand: Prevention of Cold Injuries during Exercise",
+      "journal": "Med Sci Sports Exerc. 38(11):2012-2029",
+      "doi": "10.1249/01.mss.0000241641.75101.64",
+      "tier": "consensus"
+    },
+    {
+      "id": "ISSN_PROTEIN_2017",
+      "authors": "Jäger R, Kerksick CM, Campbell BI, et al.",
+      "year": 2017,
+      "title": "International Society of Sports Nutrition Position Stand: protein and exercise",
+      "journal": "J Int Soc Sports Nutr. 14:20",
+      "doi": "10.1186/s12970-017-0177-8",
+      "tier": "consensus"
+    },
+    {
+      "id": "TROMMELEN_2023",
+      "authors": "Trommelen J, van Lieshout GAA, Nyakayiru J, et al.",
+      "year": 2023,
+      "title": "The anabolic response to protein ingestion during recovery from exercise has no upper limit in magnitude and duration in vivo in humans",
+      "journal": "Cell Rep Med. 4(12):101324",
+      "doi": "10.1016/j.xcrm.2023.101324",
+      "tier": "emerging"
+    },
+    {
+      "id": "ISSN_TIMING_2017",
+      "authors": "Kerksick CM, Arent S, Schoenfeld BJ, et al.",
+      "year": 2017,
+      "title": "International Society of Sports Nutrition position stand: nutrient timing",
+      "journal": "J Int Soc Sports Nutr. 14:33",
+      "doi": "10.1186/s12970-017-0189-4",
+      "tier": "consensus"
+    },
+    {
+      "id": "ISSN_CAFFEINE_2021",
+      "authors": "Guest NS, VanDusseldorp TA, Nelson MT, et al.",
+      "year": 2021,
+      "title": "International society of sports nutrition position stand: caffeine and exercise performance",
+      "journal": "J Int Soc Sports Nutr. 18:1",
+      "doi": "10.1186/s12970-020-00383-4",
+      "tier": "consensus"
+    },
+    {
+      "id": "ISSN_CREATINE_2017",
+      "authors": "Kreider RB, Kalman DS, Antonio J, et al.",
+      "year": 2017,
+      "title": "International Society of Sports Nutrition position stand: safety and efficacy of creatine supplementation in exercise, sport, and medicine",
+      "journal": "J Int Soc Sports Nutr. 14:18",
+      "doi": "10.1186/s12970-017-0173-z",
+      "tier": "consensus"
+    },
+    {
+      "id": "TILLER_2019_ULTRA",
+      "authors": "Tiller NB, Roberts JD, Beasley L, et al.",
+      "year": 2019,
+      "title": "International Society of Sports Nutrition Position Stand: nutritional considerations for single-stage ultra-marathon training and racing",
+      "journal": "J Int Soc Sports Nutr. 16:50",
+      "doi": "10.1186/s12970-019-0312-9",
+      "tier": "consensus"
+    },
+    {
+      "id": "COMPENDIUM_2024",
+      "authors": "Herrmann SD, Willis EA, Ainsworth BE, et al.",
+      "year": 2024,
+      "title": "2024 Adult Compendium of Physical Activities: A third update of the energy costs of human activities",
+      "journal": "J Sport Health Sci. 13(1):6-12",
+      "doi": "10.1016/j.jshs.2023.10.010",
+      "tier": "consensus"
+    },
+    {
+      "id": "PANDOLF_1977",
+      "authors": "Pandolf KB, Givoni B, Goldman RF",
+      "year": 1977,
+      "title": "Predicting energy expenditure with loads while standing or walking very slowly",
+      "journal": "J Appl Physiol. 43(4):577-581",
+      "doi": "10.1152/jappl.1977.43.4.577",
+      "tier": "consensus"
+    },
+    {
+      "id": "TARNOPOLSKY_2008",
+      "authors": "Tarnopolsky MA",
+      "year": 2008,
+      "title": "Sex differences in exercise metabolism and the role of 17-beta estradiol",
+      "journal": "Med Sci Sports Exerc. 40(4):648-654",
+      "doi": "10.1249/MSS.0b013e31816212ff",
+      "tier": "consensus"
+    },
+    {
+      "id": "GAGNON_KENNY_2012",
+      "authors": "Gagnon D, Kenny GP",
+      "year": 2012,
+      "title": "Does sex have an independent effect on thermoeffector responses during exercise in the heat?",
+      "journal": "J Physiol. 590(23):5963-5973",
+      "doi": "10.1113/jphysiol.2012.240739",
+      "tier": "clinical_guideline"
+    },
+    {
+      "id": "STACHENFELD_2008",
+      "authors": "Stachenfeld NS",
+      "year": 2008,
+      "title": "Sex hormone effects on body fluid regulation",
+      "journal": "Exerc Sport Sci Rev. 36(3):152-159",
+      "doi": "10.1097/JES.0b013e31817be928",
+      "tier": "clinical_guideline"
+    },
+    {
+      "id": "MOORE_2015",
+      "authors": "Moore DR, Churchward-Venne TA, Witard O, et al.",
+      "year": 2015,
+      "title": "Protein ingestion to stimulate myofibrillar protein synthesis requires greater relative protein intakes in healthy older versus younger men",
+      "journal": "J Gerontol A Biol Sci Med Sci. 70(1):57-62",
+      "doi": "10.1093/gerona/glu103",
+      "tier": "consensus"
+    },
+    {
+      "id": "KENNEY_MUNCE_2003",
+      "authors": "Kenney WL, Munce TA",
+      "year": 2003,
+      "title": "Invited review: aging and human temperature regulation",
+      "journal": "J Appl Physiol. 95(6):2598-2603",
+      "doi": "10.1152/japplphysiol.00202.2003",
+      "tier": "consensus"
+    },
+    {
+      "id": "AAP_2011_YOUTH",
+      "authors": "Committee on Nutrition and the Council on Sports Medicine and Fitness (AAP)",
+      "year": 2011,
+      "title": "Sports drinks and energy drinks for children and adolescents: are they appropriate?",
+      "journal": "Pediatrics. 127(6):1182-1189",
+      "doi": "10.1542/peds.2011-0965",
+      "tier": "consensus"
+    },
+    {
+      "id": "PERIARD_2015",
+      "authors": "Périard JD, Racinais S, Sawka MN",
+      "year": 2015,
+      "title": "Adaptations and mechanisms of human heat acclimation: Applications for competitive athletes and sports",
+      "journal": "Scand J Med Sci Sports. 25(Suppl 1):20-38",
+      "doi": "10.1111/sms.12408",
+      "tier": "consensus"
+    },
+    {
+      "id": "IOC_REDS_2023",
+      "authors": "Mountjoy M, Ackerman KE, Bailey DM, et al.",
+      "year": 2023,
+      "title": "2023 International Olympic Committee consensus statement on Relative Energy Deficiency in Sport (REDs)",
+      "journal": "Br J Sports Med. 57(17):1073-1097",
+      "doi": "10.1136/bjsports-2023-106994",
+      "tier": "consensus"
+    },
+    {
+      "id": "COSTILL_1974",
+      "authors": "Costill DL, Saltin B",
+      "year": 1974,
+      "title": "Factors limiting gastric emptying during rest and exercise",
+      "journal": "J Appl Physiol. 37(5):679-683",
+      "doi": "10.1152/jappl.1974.37.5.679",
+      "tier": "consensus"
+    },
+    {
+      "id": "COSTA_2017",
+      "authors": "Costa RJS, Snipe RMJ, Kitic CM, Gibson PR",
+      "year": 2017,
+      "title": "Systematic review: exercise-induced gastrointestinal syndrome—implications for health and intestinal disease",
+      "journal": "Aliment Pharmacol Ther. 46(3):246-265",
+      "doi": "10.1111/apt.14157",
+      "tier": "consensus"
+    },
+    {
+      "id": "COSTILL_1990_EIMD",
+      "authors": "Costill DL, Pascoe DD, Fink WJ, et al.",
+      "year": 1990,
+      "title": "Impaired muscle glycogen resynthesis after eccentric exercise",
+      "journal": "J Appl Physiol. 69(1):46-50",
+      "doi": "10.1152/jappl.1990.69.1.46",
+      "tier": "consensus"
+    },
+    {
+      "id": "SCHWELLNUS_2009_EAMC",
+      "authors": "Schwellnus MP",
+      "year": 2009,
+      "title": "Cause of exercise associated muscle cramps (EAMC)—altered neuromuscular control, dehydration or electrolyte depletion?",
+      "journal": "Br J Sports Med. 43(6):401-408",
+      "doi": "10.1136/bjsm.2008.050401",
+      "tier": "consensus"
+    },
+    {
+      "id": "OLSSON_SALTIN_1970",
+      "authors": "Olsson KE, Saltin B",
+      "year": 1970,
+      "title": "Variation in total body water with muscle glycogen changes in man",
+      "journal": "Acta Physiol Scand. 80(1):11-18",
+      "doi": "10.1111/j.1748-1716.1970.tb04764.x",
+      "tier": "consensus"
+    },
+    {
+      "id": "UEFA_2021",
+      "authors": "Collins J, Maughan RJ, Gleeson M, et al.",
+      "year": 2021,
+      "title": "UEFA expert group statement on nutrition in elite football: Current evidence to inform practical recommendations and guide future research",
+      "journal": "Br J Sports Med. 55(8):416-442",
+      "doi": "10.1136/bjsports-2019-101961",
+      "tier": "consensus"
+    },
+    {
+      "id": "FINA_2014",
+      "authors": "Shaw G, Boyd KT, Burke LM, Koivisto A",
+      "year": 2014,
+      "title": "Nutrition for swimming (FINA Consensus Statement on Nutrition for the Aquatic Sports)",
+      "journal": "Int J Sport Nutr Exerc Metab. 24(4):360-372",
+      "doi": "10.1123/ijsnem.2014-0015",
+      "tier": "consensus"
+    },
+    {
+      "id": "JEUKENDRUP_2011_TRI",
+      "authors": "Jeukendrup AE",
+      "year": 2011,
+      "title": "Nutrition for endurance sports: Marathon, triathlon, and road cycling",
+      "journal": "J Sports Sci. 29(Suppl 1):S91-S99",
+      "doi": "10.1080/02640414.2011.610348",
+      "tier": "consensus"
+    },
+    {
+      "id": "WORLD_ATHLETICS_2019",
+      "authors": "Burke LM, Castell LM, Casa DJ, et al.",
+      "year": 2019,
+      "title": "International Association of Athletics Federations Consensus Statement 2019: Nutrition for Athletics",
+      "journal": "Int J Sport Nutr Exerc Metab. 29(2):73-84",
+      "doi": "10.1123/ijsnem.2019-0065",
+      "tier": "consensus"
+    },
+    {
+      "id": "ITF_WTA_ATP_2025",
+      "authors": "Vicente-Salar N, Crespo Celda M, Pluim BM, del Coso J, Burke LM, et al.",
+      "year": 2025,
+      "title": "ITF, WTA, and ATP Expert Group Statement on Nutrition in High-Performance Tennis",
+      "journal": "Int J Sport Nutr Exerc Metab. 35(6):557-594",
+      "doi": "10.1123/ijsnem.2025-0001",
+      "tier": "consensus"
+    },
+    {
+      "id": "UCI_2026_CYCLING",
+      "authors": "Burke LM, Dolan E, Gonzalez JT, Mujika I, Jeukendrup AE, et al.",
+      "year": 2026,
+      "title": "UCI Sports Nutrition Project: Consensus Statement on Nutrition for Cycling",
+      "journal": "Int J Sport Nutr Exerc Metab. 36(6):700-726",
+      "doi": "10.1123/ijsnem.2026-0135",
+      "tier": "consensus"
+    },
+    {
+      "id": "CARTER_2004_RINSE",
+      "authors": "Carter JM, Jeukendrup AE, Jones DA",
+      "year": 2004,
+      "title": "The effect of carbohydrate mouth rinse on 1-h cycle time trial performance",
+      "journal": "Med Sci Sports Exerc. 36(12):2107-2111",
+      "doi": "10.1249/01.mss.0000147585.65709.6f",
+      "tier": "consensus"
+    },
+    {
+      "id": "GARDINER_2023_SLEEP",
+      "authors": "Gardiner C, Weakley J, Burke LM, et al.",
+      "year": 2023,
+      "title": "The effect of caffeine on subsequent sleep: A systematic review and meta-analysis",
+      "journal": "Sleep Med Rev. 69:101764",
+      "doi": "10.1016/j.smrv.2023.101764",
+      "tier": "consensus"
+    },
+    {
+      "id": "PENDERGAST_2009_DIVING",
+      "authors": "Pendergast DR, Lundgren CE",
+      "year": 2009,
+      "title": "The underwater environment: cardiopulmonary, thermal, and energetic demands",
+      "journal": "J Appl Physiol. 106(1):276-283",
+      "doi": "10.1152/japplphysiol.90984.2008",
+      "tier": "clinical_guideline"
+    },
+    {
+      "id": "SHAW_BAAR_2017",
+      "authors": "Shaw G, Lee-Barthel A, Ross MLR, Wang B, Baar K",
+      "year": 2017,
+      "title": "Vitamin C-enriched gelatin supplementation before intermittent activity augments collagen synthesis",
+      "journal": "Am J Clin Nutr. 105(1):136-143",
+      "doi": "10.3945/ajcn.116.138594",
+      "tier": "emerging"
+    },
+    {
+      "id": "HAAKONSSEN_2015",
+      "authors": "Haakonssen EC, Ross ML, Knight EJ, et al.",
+      "year": 2015,
+      "title": "The effects of a calcium-rich pre-exercise meal on biomarkers of calcium homeostasis in competitive female cyclists: a randomised crossover trial",
+      "journal": "PLoS One. 10(5):e0123302",
+      "doi": "10.1371/journal.pone.0123302",
+      "tier": "emerging"
+    },
+    {
+      "id": "TIPTON_2015_IMMOB",
+      "authors": "Tipton KD",
+      "year": 2015,
+      "title": "Nutritional Support for Exercise-Induced Injuries",
+      "journal": "Sports Med. 45(Suppl 1):S93-S104",
+      "doi": "10.1007/s40279-015-0398-4",
+      "tier": "clinical_guideline"
+    },
+    {
+      "id": "PEELING_2009_HEPCIDIN",
+      "authors": "Peeling P, Dawson B, Goodman C, Landers G, Wiegerinck ET, Swinkels DW, Trinder D",
+      "year": 2009,
+      "title": "Effects of exercise on hepcidin response and iron metabolism during recovery",
+      "journal": "Int J Sport Nutr Exerc Metab. 19(6):583-597",
+      "doi": "10.1123/ijsnem.19.6.583",
+      "tier": "clinical_guideline"
+    },
+    {
+      "id": "REALE_2017_COMBAT",
+      "authors": "Reale R, Slater G, Burke LM",
+      "year": 2017,
+      "title": "Acute-Weight-Loss Strategies for Combat Sports and Applications to Olympic Success",
+      "journal": "Int J Sports Physiol Perform. 12(2):142-151",
+      "doi": "10.1123/ijspp.2016-0211",
+      "tier": "clinical_guideline"
+    },
+    {
+      "id": "BARTLETT_2015_TRAIN_LOW",
+      "authors": "Bartlett JD, Hawley JA, Morton JP",
+      "year": 2015,
+      "title": "Carbohydrate availability and exercise training adaptation: too much of a good thing?",
+      "journal": "Eur J Sport Sci. 15(1):3-12",
+      "doi": "10.1080/17461391.2014.920926",
+      "tier": "clinical_guideline"
+    }
+  ],
+  "envelopeContract": {
+    "pre": [
+      "allowedDigestSpeeds",
+      "maxFatG",
+      "maxFiberG",
+      "caffeineCeilingMg",
+      "carbsBoundsG",
+      "proteinBoundsG",
+      "fluidBoundsMl"
+    ],
+    "intra": [
+      "maxConcentrationPct",
+      "sglt1CapGPerHour",
+      "glut5CapGPerHour",
+      "excludeTrailGear",
+      "carbsTotalBoundsG",
+      "fluidTotalBoundsMl",
+      "sodiumTotalBoundsMg",
+      "requiresSavoryProteinFat"
+    ],
+    "post": [
+      "orsSodiumRangeMgPerL",
+      "immediateFluidMaxMl",
+      "maxHourlyFluidRateMl",
+      "carbsBoundsG",
+      "proteinBoundsG",
+      "avoidHeavyRawFiber",
+      "isOverhydratedTriage"
+    ]
+  },
+  "uncertainQuantityContract": [
+    "point",
+    "interval",
+    "unit",
+    "provenance",
+    "confidence"
+  ]
+}

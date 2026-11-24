@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="100%" role="img" aria-label="Open-Sport-Fuel — Pure TypeScript Sports Nutrition &amp; Hydration Calculation SDK">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="55%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="50%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#1e293b" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Outer Card -->
+  <rect x="0" y="0" width="1200" height="340" rx="20" fill="url(#bg)"/>
+  <rect x="0" y="0" width="1200" height="340" rx="20" fill="url(#grid)" opacity="0.55"/>
+  <rect x="1" y="1" width="1198" height="338" rx="19" fill="none" stroke="#334155" stroke-width="1.5"/>
+  <rect x="64" y="0" width="240" height="4" rx="2" fill="url(#accent)"/>
+
+  <!-- Minimal Geometric Kernel Icon -->
+  <g transform="translate(64, 54)">
+    <rect x="0" y="0" width="64" height="64" rx="14" fill="#0f172a" stroke="#10b981" stroke-width="2"/>
+    <path d="M16 40 L26 24 L35 36 L44 18 L50 28" fill="none" stroke="#10b981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="44" cy="18" r="3.5" fill="#38bdf8"/>
+    <path d="M16 47 H48" stroke="#334155" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Title & Version Pill -->
+  <text x="148" y="84" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="38" font-weight="800" letter-spacing="-0.8">Open-Sport-Fuel</text>
+  <rect x="466" y="58" width="184" height="30" rx="15" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+  <text x="558" y="78" text-anchor="middle" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="600">v0.4.0 · Headless TS SDK</text>
+
+  <!-- Subtitle -->
+  <text x="148" y="114" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="17" font-weight="400">
+    Deterministic, first-principles sports nutrition &amp; dynamic hydration calculation engine — zero UI or brand lock-in.
+  </text>
+
+  <!-- Right Metric Pills -->
+  <g transform="translate(888, 52)">
+    <rect x="0" y="0" width="248" height="32" rx="8" fill="#0f172a" stroke="#1e293b" stroke-width="1.2"/>
+    <circle cx="16" cy="16" r="4" fill="#10b981"/>
+    <text x="28" y="21" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5">98% Literature Fit (N=1,707)</text>
+
+    <rect x="0" y="40" width="248" height="32" rx="8" fill="#0f172a" stroke="#1e293b" stroke-width="1.2"/>
+    <circle cx="16" cy="56" r="4" fill="#38bdf8"/>
+    <text x="28" y="61" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5">12 Bounded Sports · 54 DOIs</text>
+  </g>
+
+  <!-- One-Line Pipeline Nodes Strip -->
+  <g transform="translate(64, 158)">
+    <rect x="0" y="0" width="1072" height="128" rx="14" fill="#090f1d" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="24" y="28" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" letter-spacing="0.8">DETERMINISTIC CALCULATION PIPELINE (PURE INPUT -&gt; PURE OUTPUT)</text>
+
+    <!-- Node 1 -->
+    <rect x="24" y="44" width="182" height="62" rx="9" fill="#0f172a" stroke="#334155" stroke-width="1.2"/>
+    <text x="38" y="67" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700">01. Context Input</text>
+    <text x="38" y="88" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12">Athlete + Sport + Env</text>
+
+    <text x="218" y="80" text-anchor="middle" fill="#475569" font-family="ui-monospace, monospace" font-size="16" font-weight="700">-&gt;</text>
+
+    <!-- Node 2 -->
+    <rect x="232" y="44" width="186" height="62" rx="9" fill="#0f172a" stroke="#334155" stroke-width="1.2"/>
+    <text x="246" y="67" fill="#f59e0b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700">02. Safety Gate</text>
+    <text x="246" y="88" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12">Medical / Youth / Twb</text>
+
+    <text x="430" y="80" text-anchor="middle" fill="#475569" font-family="ui-monospace, monospace" font-size="16" font-weight="700">-&gt;</text>
+
+    <!-- Node 3 -->
+    <rect x="444" y="44" width="194" height="62" rx="9" fill="#0f172a" stroke="#334155" stroke-width="1.2"/>
+    <text x="458" y="67" fill="#a78bfa" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700">03. Physics Kernel</text>
+    <text x="458" y="88" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12">kcal · Sweat · Glycogen</text>
+
+    <text x="650" y="80" text-anchor="middle" fill="#475569" font-family="ui-monospace, monospace" font-size="16" font-weight="700">-&gt;</text>
+
+    <!-- Node 4 -->
+    <rect x="664" y="44" width="196" height="62" rx="9" fill="#0f172a" stroke="#10b981" stroke-width="1.4"/>
+    <text x="678" y="67" fill="#10b981" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700">04. Conserved Plan</text>
+    <text x="678" y="88" fill="#f8fafc" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">g / mL / mg + Events[]</text>
+
+    <text x="872" y="80" text-anchor="middle" fill="#475569" font-family="ui-monospace, monospace" font-size="16" font-weight="700">-&gt;</text>
+
+    <!-- Node 5 -->
+    <rect x="886" y="44" width="162" height="62" rx="9" fill="#0f172a" stroke="#334155" stroke-width="1.2"/>
+    <text x="900" y="67" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700">05. Verify &amp; Cal</text>
+    <text x="900" y="88" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12">Envelope &amp; Weigh-In</text>
+  </g>
+</svg>

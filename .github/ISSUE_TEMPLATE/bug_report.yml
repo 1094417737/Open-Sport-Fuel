@@ -1,0 +1,45 @@
+name: Bug / SDK Integration Issue
+description: Report a calculation bug, TypeScript type issue, or unexpected SDK behavior
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting an issue! Please attach a minimal JSON input or TypeScript snippet so we can reproduce it deterministically.
+  - type: dropdown
+    id: package
+    attributes:
+      label: Affected Package
+      options:
+        - "@open-sport-fuel/core"
+        - "@open-sport-fuel/adapters"
+        - "@open-sport-fuel/portions"
+        - "@open-sport-fuel/mcp-server"
+        - "spec / docs / playground"
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal Reproduction Input (JSON or TS)
+      placeholder: |
+        {
+          "athlete": { "weightKg": 68 },
+          "activity": { "sport": "road_running", "durationMinutes": 120, "tempC": 22 }
+        }
+      render: json
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs. Actual Behavior
+      placeholder: Describe what output you expected and what the SDK returned instead.
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Node.js / Runtime & SDK Version
+      placeholder: "Node v22.x, @open-sport-fuel/core v0.4.0"

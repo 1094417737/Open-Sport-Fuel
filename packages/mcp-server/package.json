@@ -1,0 +1,58 @@
+{
+  "name": "@open-sport-fuel/mcp-server",
+  "version": "0.4.0",
+  "description": "Model Context Protocol (MCP) server exposing Resources (catalogs/citations) and deterministic tools (fuel_plan, fuel_verify, fuel_course, fuel_multiday, fuel_simulate, fuel_calibrate).",
+  "license": "MIT",
+  "author": "1094417737 <hasu-trail@foxmail.com>",
+  "homepage": "https://github.com/1094417737/Open-Sport-Fuel#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/1094417737/Open-Sport-Fuel.git",
+    "directory": "packages/mcp-server"
+  },
+  "bugs": {
+    "url": "https://github.com/1094417737/Open-Sport-Fuel/issues",
+    "email": "hasu-trail@foxmail.com"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "open-sport-fuel-mcp": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "sports-nutrition",
+    "ai-agent",
+    "open-sport-fuel"
+  ],
+  "scripts": {
+    "build": "node -e \"fs.rmSync('dist',{recursive:true,force:true});fs.rmSync('tsconfig.tsbuildinfo',{force:true})\" && tsc -p tsconfig.json",
+    "start": "node ./dist/cli.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "@open-sport-fuel/adapters": "^0.4.0",
+    "@open-sport-fuel/core": "^0.4.0",
+    "@open-sport-fuel/portions": "^0.4.0",
+    "zod": "^3.24.2"
+  }
+}

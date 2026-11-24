@@ -1,0 +1,20 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "paths": {
+      "@open-sport-fuel/core/sim": ["./packages/core/src/sim/index.ts"],
+      "@open-sport-fuel/core/i18n": ["./packages/core/src/i18n/index.ts"],
+      "@open-sport-fuel/core": ["./packages/core/src/index.ts"],
+      "@open-sport-fuel/portions": ["./packages/portions/src/index.ts"],
+      "@open-sport-fuel/adapters": ["./packages/adapters/src/index.ts"],
+      "@open-sport-fuel/mcp-server": ["./packages/mcp-server/src/index.ts"]
+    }
+  },
+  "include": [
+    "packages/*/src/**/*.ts",
+    "packages/*/tests/**/*.ts",
+    "examples/**/*.ts",
+    "scripts/**/*.ts"
+  ]
+}
