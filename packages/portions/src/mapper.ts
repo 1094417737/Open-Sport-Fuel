@@ -33,6 +33,8 @@ export interface MapOptions {
   excludeTrailGear?: boolean
   /** Hard beverage carb concentration ceiling (e.g. 6% for swimming -> fluid-first dilution!) */
   maxConcentrationPct?: number
+  /** Hard cumulative caffeine ceiling in mg for this phase (0 = strictly caffeine-free, e.g. <18y youth) */
+  maxCaffeineMg?: number
   lang?: 'zh' | 'en'
 }
 
@@ -61,10 +63,24 @@ function resolveRestrictionSet(pref?: string, list?: string[]): Set<string> {
   return s
 }
 
+function safeUnitCaffeineMg(unit: PortionUnit): number {
+  return unit.caffeineMg !== undefined && Number.isFinite(unit.caffeineMg) && unit.caffeineMg > 0
+    ? unit.caffeineMg
+    : 0
+}
+
+function resolveUnitKcal(unit: PortionUnit): number {
+  if (unit.kcal !== undefined && Number.isFinite(unit.kcal) && unit.kcal >= 0) {
+    return unit.kcal
+  }
+  const fat = unit.fatG !== undefined && Number.isFinite(unit.fatG) && unit.fatG > 0 ? unit.fatG : 0
+  return Math.max(0, unit.carbsG * 4 + unit.proteinG * 4 + fat * 9)
+}
+
 function filterEligibleUnits(
   units: PortionUnit[],
   phase: 'pre' | 'intra' | 'post',
-  options: Pick<MapOptions, 'dietaryPreference' | 'dietaryRestrictions' | 'excludeTrailGear'>,
+  options: Pick<MapOptions, 'dietaryPreference' | 'dietaryRestrictions' | 'excludeTrailGear' | 'maxCaffeineMg'>,
   unmetConstraints: string[]
 ): PortionUnit[] {
   // STRICT phase enforcement + step > 0 NaN safety guard!
@@ -72,6 +88,14 @@ function filterEligibleUnits(
 
   if (options.excludeTrailGear) {
     pool = pool.filter((u) => u.isTrailGear !== true)
+  }
+
+  if (options.maxCaffeineMg !== undefined && options.maxCaffeineMg <= 0) {
+    const caffeineFree = pool.filter((u) => safeUnitCaffeineMg(u) === 0)
+    if (caffeineFree.length === 0 && pool.length > 0) {
+      unmetConstraints.push('NO_CAFFEINE_FREE_ITEMS_IN_CATALOG')
+    }
+    pool = caffeineFree
   }
 
   const restrictions = resolveRestrictionSet(options.dietaryPreference, options.dietaryRestrictions)
@@ -138,9 +162,20 @@ export function mapMacrosToPortions(
   let remProtein = Math.max(0, targets.proteinG)
   let remFluid = Math.max(0, targets.fluidMl)
   let remSodium = Math.max(0, targets.sodiumMg)
+  let usedCaffeineMg = 0
+  let caffeineCapped = false
 
   const addUnit = (unit: PortionUnit, rawQty: number) => {
-    const cappedQty = unit.maxQtyPerMeal !== undefined ? Math.min(unit.maxQtyPerMeal, rawQty) : rawQty
+    let cappedQty = unit.maxQtyPerMeal !== undefined ? Math.min(unit.maxQtyPerMeal, rawQty) : rawQty
+    const unitCaff = safeUnitCaffeineMg(unit)
+    if (options.maxCaffeineMg !== undefined && unitCaff > 0) {
+      const remainingCaff = Math.max(0, options.maxCaffeineMg - usedCaffeineMg)
+      const maxByCaff = Math.floor((remainingCaff / unitCaff) / unit.step) * unit.step
+      if (maxByCaff < cappedQty) {
+        caffeineCapped = true
+        cappedQty = maxByCaff
+      }
+    }
     if (!Number.isFinite(cappedQty) || cappedQty <= 0) return
     const provides = {
       carbsG: Math.round(unit.carbsG * cappedQty),
@@ -149,6 +184,8 @@ export function mapMacrosToPortions(
       fiberG: Math.round((unit.fiberG ?? 0) * cappedQty * 10) / 10,
       fluidMl: Math.round(unit.fluidMl * cappedQty),
       sodiumMg: Math.round(unit.sodiumMg * cappedQty),
+      kcal: Math.round(resolveUnitKcal(unit) * cappedQty),
+      caffeineMg: Math.round(unitCaff * cappedQty),
     }
     items.push({
       unitId: unit.id,
@@ -164,6 +201,7 @@ export function mapMacrosToPortions(
     remProtein = Math.max(0, remProtein - provides.proteinG)
     remFluid = Math.max(0, remFluid - provides.fluidMl)
     remSodium = Math.max(0, remSodium - provides.sodiumMg)
+    usedCaffeineMg += provides.caffeineMg
   }
 
   const eligible = filterEligibleUnits(catalog, phase, options, unmetConstraints)
@@ -282,8 +320,10 @@ export function mapMacrosToPortions(
       fiberG: Math.round((acc.fiberG + item.provides.fiberG) * 10) / 10,
       fluidMl: acc.fluidMl + item.provides.fluidMl,
       sodiumMg: acc.sodiumMg + item.provides.sodiumMg,
+      kcal: acc.kcal + item.provides.kcal,
+      caffeineMg: acc.caffeineMg + item.provides.caffeineMg,
     }),
-    { carbsG: 0, proteinG: 0, fatG: 0, fiberG: 0, fluidMl: 0, sodiumMg: 0 }
+    { carbsG: 0, proteinG: 0, fatG: 0, fiberG: 0, fluidMl: 0, sodiumMg: 0, kcal: 0, caffeineMg: 0 }
   )
 
   const shortfalls = {
@@ -302,6 +342,12 @@ export function mapMacrosToPortions(
   }
   if (targets.fluidMl >= 200 && delivered.fluidMl === 0) {
     unmetConstraints.push('FLUID_TARGET_UNMET')
+  }
+  if (
+    caffeineCapped &&
+    (shortfalls.carbsG >= 15 || shortfalls.fluidMl >= 150 || shortfalls.sodiumMg >= 180)
+  ) {
+    unmetConstraints.push('CAFFEINE_CEILING_REACHED')
   }
 
   const effectiveConcentrationPct =
@@ -353,7 +399,7 @@ export function mapFuelPlanToPractical(
       catalogId: mealCatalog,
       items: [],
       plainLanguage: emptyMsg,
-      delivered: { carbsG: 0, proteinG: 0, fatG: 0, fiberG: 0, fluidMl: 0, sodiumMg: 0 },
+      delivered: { carbsG: 0, proteinG: 0, fatG: 0, fiberG: 0, fluidMl: 0, sodiumMg: 0, kcal: 0, caffeineMg: 0 },
       diagnostics: {
         shortfalls: { carbsG: 0, proteinG: 0, fluidMl: 0, sodiumMg: 0 },
         multiMealSplitRecommended: false,
@@ -378,6 +424,8 @@ export function mapFuelPlanToPractical(
         ? 'convenience_store'
         : mealCatalog)
 
+  const sessionCaffeineCeilingMg = env.pre.caffeineCeilingMg
+
   const pre = mapMacrosToPortions(
     {
       carbsG: plan.clinical.pre.carbsG.recommended,
@@ -394,9 +442,12 @@ export function mapFuelPlanToPractical(
       dietaryRestrictions,
       allowedDigestSpeeds: env.pre.allowedDigestSpeeds,
       excludeTrailGear,
+      maxCaffeineMg: sessionCaffeineCeilingMg,
       lang,
     }
   )
+
+  const remainingCaffAfterPre = Math.max(0, sessionCaffeineCeilingMg - pre.delivered.caffeineMg)
 
   const hasOnlyMouthRinse =
     plan.clinical.intra.events.length > 0 &&
@@ -409,7 +460,7 @@ export function mapFuelPlanToPractical(
         plainLanguage: isEn
           ? 'Between rounds: carb mouth rinse (5-10s swish & spit) — no gels or heavy fluids in stomach.'
           : '局间休息：含糖饮料漱口 5-10 秒后吐出，切勿吞咽厚重能量胶或大口灌水。',
-        delivered: { carbsG: 0, proteinG: 0, fatG: 0, fiberG: 0, fluidMl: 0, sodiumMg: 0 },
+        delivered: { carbsG: 0, proteinG: 0, fatG: 0, fiberG: 0, fluidMl: 0, sodiumMg: 0, kcal: 0, caffeineMg: 0 },
         diagnostics: {
           shortfalls: { carbsG: 0, proteinG: 0, fluidMl: 0, sodiumMg: 0 },
           multiMealSplitRecommended: false,
@@ -433,9 +484,12 @@ export function mapFuelPlanToPractical(
           dietaryRestrictions,
           excludeTrailGear,
           maxConcentrationPct: env.intra.maxConcentrationPct,
+          maxCaffeineMg: remainingCaffAfterPre,
           lang,
         }
       )
+
+  const remainingCaffAfterIntra = Math.max(0, remainingCaffAfterPre - intra.delivered.caffeineMg)
 
   // P0 FIX: use proportional `immediateSodiumMg` paired with `immediateFluidMl` (NEVER 4500 mg/L hypertonic brine!)
   const post = mapMacrosToPortions(
@@ -453,6 +507,7 @@ export function mapFuelPlanToPractical(
       dietaryPreference,
       dietaryRestrictions,
       excludeTrailGear: true,
+      maxCaffeineMg: remainingCaffAfterIntra,
       lang,
     }
   )

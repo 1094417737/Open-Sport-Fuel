@@ -148,4 +148,112 @@ describe('@open-sport-fuel/portions (v0.3)', () => {
     expect(veganBudget.strategies.budget.plan.plainLanguage).not.toContain('鸡蛋')
     expect(veganBudget.strategies.budget.plan.plainLanguage).not.toContain('牛肉')
   })
+
+  it('tracks explicit label kcal (or Atwater fallback) and enforces caffeine ceilings across custom SKU catalogs', () => {
+    const customGels = [
+      {
+        id: 'sku_caff_gel_40',
+        role: 'carb' as const,
+        nameEn: 'Pro 40g Caffeinated Gel',
+        nameZh: '专业含咖啡因 40g 能量胶',
+        unitLabelEn: 'gel',
+        unitLabelZh: '支',
+        visualCueEn: '1 gel (40g carbs, 165 kcal, 100mg caffeine)',
+        visualCueZh: '1 支（40g 碳水 / 165 kcal / 100mg 咖啡因）',
+        carbsG: 40,
+        proteinG: 0,
+        fluidMl: 0,
+        sodiumMg: 100,
+        kcal: 165,
+        caffeineMg: 100,
+        step: 1,
+        maxQtyPerMeal: 6,
+        digestSpeed: 'fast' as const,
+        phases: ['intra' as const],
+      },
+      {
+        id: 'sku_plain_gel_30',
+        role: 'carb' as const,
+        nameEn: 'Standard 30g Gel (Caffeine-Free)',
+        nameZh: '普通无咖啡因 30g 能量胶',
+        unitLabelEn: 'gel',
+        unitLabelZh: '支',
+        visualCueEn: '1 gel (30g carbs, 0mg caffeine)',
+        visualCueZh: '1 支（30g 碳水 / 0mg 咖啡因）',
+        carbsG: 30,
+        proteinG: 0,
+        fluidMl: 0,
+        sodiumMg: 50,
+        // kcal omitted intentionally -> auto-derived as 30 * 4 = 120 kcal
+        caffeineMg: 0,
+        step: 1,
+        maxQtyPerMeal: 6,
+        digestSpeed: 'fast' as const,
+        phases: ['intra' as const],
+      },
+      {
+        id: 'sku_water_500',
+        role: 'fluid' as const,
+        nameEn: '500ml Water Flask',
+        nameZh: '500ml 纯净水壶',
+        unitLabelEn: 'flask',
+        unitLabelZh: '壶',
+        visualCueEn: '1 x 500ml flask',
+        visualCueZh: '1 壶 500ml 饮用水',
+        carbsG: 0,
+        proteinG: 0,
+        fluidMl: 500,
+        sodiumMg: 0,
+        step: 0.5,
+        phases: ['intra' as const],
+      },
+      {
+        id: 'sku_salt_300',
+        role: 'sodium' as const,
+        nameEn: '300mg Sodium Salt Cap',
+        nameZh: '300mg 钠盐丸',
+        unitLabelEn: 'cap',
+        unitLabelZh: '粒',
+        visualCueEn: '1 cap (300mg Na)',
+        visualCueZh: '1 粒（300mg 钠）',
+        carbsG: 0,
+        proteinG: 0,
+        fluidMl: 0,
+        sodiumMg: 300,
+        step: 1,
+        phases: ['intra' as const],
+      },
+    ]
+
+    // 1) Mixed catalog with 200mg caffeine ceiling -> max 2 caffeinated gels (80g carbs, 200mg caffeine),
+    //    remaining 60g carbs automatically overflow to 2 caffeine-free gels!
+    const mapped = mapMacrosToPortions(
+      { carbsG: 140, proteinG: 0, fluidMl: 1500, sodiumMg: 900 },
+      { customCatalog: customGels, phase: 'intra', maxCaffeineMg: 200, lang: 'zh' }
+    )
+    expect(mapped.delivered.caffeineMg).toBe(200)
+    expect(mapped.delivered.carbsG).toBe(140)
+    // 2 * 165 (label kcal) + 2 * 120 (Atwater fallback) = 570 kcal
+    expect(mapped.delivered.kcal).toBe(570)
+    expect(mapped.diagnostics.unmetConstraints).not.toContain('CAFFEINE_CEILING_REACHED')
+
+    // 2) Youth (<18y) plan via mapFuelPlanToPractical -> envelope caffeineCeilingMg = 0 strictly blocks caffeinated gels!
+    const youthPlan = calculateFuelPlan({
+      athlete: { weightKg: 58, ageYears: 16, giTraining: 'Moderate' },
+      activity: { sport: 'road_running', durationMinutes: 120, distanceKm: 20, tempC: 20 },
+    })
+    expect(youthPlan.envelope.pre.caffeineCeilingMg).toBe(0)
+    const youthPractical = mapFuelPlanToPractical(youthPlan, { customCatalog: customGels, lang: 'zh' })
+    expect(youthPractical.intra.delivered.caffeineMg).toBe(0)
+    expect(youthPractical.intra.delivered.carbsG).toBeGreaterThan(0)
+    expect(youthPractical.intra.plainLanguage).toContain('无咖啡因')
+
+    // 3) Caffeinated-only catalog hitting ceiling reports CAFFEINE_CEILING_REACHED honestly
+    const caffOnly = mapMacrosToPortions(
+      { carbsG: 160, proteinG: 0, fluidMl: 1000, sodiumMg: 300 },
+      { customCatalog: [customGels[0], customGels[2]], phase: 'intra', maxCaffeineMg: 150, lang: 'en' }
+    )
+    expect(caffOnly.delivered.caffeineMg).toBeLessThanOrEqual(150)
+    expect(caffOnly.diagnostics.unmetConstraints).toContain('CAFFEINE_CEILING_REACHED')
+  })
 })

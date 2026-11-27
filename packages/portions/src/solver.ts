@@ -29,6 +29,7 @@ export interface SolvePortionOptions {
   requireFastDigest?: boolean
   excludeTrailGear?: boolean
   maxConcentrationPct?: number
+  maxCaffeineMg?: number
   allowCrossCatalog?: boolean
   currency?: CostDisplayMode
   costOverrides?: Record<string, number>
@@ -240,7 +241,8 @@ export function solvePortionStrategies(
       options.maxConcentrationPct === undefined ||
       d.fluidMl <= 0 ||
       (d.carbsG / d.fluidMl) * 100 <= options.maxConcentrationPct + 0.5
-    return carbOk && proteinOk && fluidOk && sodiumOk && concOk
+    const caffOk = options.maxCaffeineMg === undefined || d.caffeineMg <= options.maxCaffeineMg
+    return carbOk && proteinOk && fluidOk && sodiumOk && concOk && caffOk
   }
 
   const coverageScore = (plan: PhasePracticalPlan): number => {
@@ -269,6 +271,7 @@ export function solvePortionStrategies(
       requireFastDigest: options.requireFastDigest,
       excludeTrailGear: options.excludeTrailGear,
       maxConcentrationPct: options.maxConcentrationPct,
+      maxCaffeineMg: options.maxCaffeineMg,
       lang,
     })
     const metrics = evaluatePlan(plan, ranked, currency, options.costOverrides, options.maxBudget)

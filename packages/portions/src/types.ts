@@ -22,6 +22,10 @@ export interface PortionUnit {
   fiberG?: number
   fluidMl: number
   sodiumMg: number
+  /** Optional nutrition-label kilocalories per unit (auto-derived via 4/4/9 Atwater if omitted) */
+  kcal?: number
+  /** Optional caffeine content per unit in mg (e.g. caffeinated energy gels; enforced against caffeineCeilingMg) */
+  caffeineMg?: number
   step: number
   phases: Array<'pre' | 'intra' | 'post'>
   maxQtyPerMeal?: number
@@ -50,6 +54,8 @@ export interface MappedPortionItem {
     fiberG: number
     fluidMl: number
     sodiumMg: number
+    kcal: number
+    caffeineMg: number
   }
 }
 
@@ -64,6 +70,8 @@ export interface PhasePracticalPlan {
     fiberG: number
     fluidMl: number
     sodiumMg: number
+    kcal: number
+    caffeineMg: number
   }
   /** Explicit diagnostic fields (never silently swallow shortfalls or dropped filters!) */
   diagnostics: {
